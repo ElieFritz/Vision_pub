@@ -1,0 +1,322 @@
+:root {
+    --bg-color: #E6E7F0;
+    --bg-color-light: #eff0f4; /* Slightly lighter for subtle neumorphic variations */
+    --bg-color-dark: #d2d4da; /* Slightly darker for subtle neumorphic variations */
+    --primary-color: #7B61FF;
+    --primary-color-light: #9B82FF; /* A lighter shade of primary for focus rings */
+    --primary-color-dark: #6a50e0; /* A darker shade for hover */
+    --text-color: #383737;
+    --text-color-light: #313030;
+    --shadow-light: rgba(255, 255, 255, 0.7);
+    --shadow-dark: rgba(174, 174, 192, 0.4);
+    --shadow-neumorphic: 8px 8px 16px var(--shadow-dark), -8px -8px 16px var(--shadow-light);
+    --shadow-neumorphic-inset: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+    --shadow-small: 2px 2px 5px rgba(0, 0, 0, 0.1); /* Lighter shadow for minor elements */
+    --green: #4CAF50;
+    --orange: #FF9800;
+    --red: #F44336;
+    --gray: #9E9E9E;
+}
+
+/* --- Global Styles & Body --- */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    padding: 0;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex; /* Use flexbox for sidebar and main content layout */
+    min-height: 100vh; /* Ensure body takes full viewport height */
+}
+
+/* --- Dashboard Container (used for main layout structure) --- */
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    max-width: 1400px;
+    height: 90vh; /* Adjusted for better fit within viewport */
+    background: var(--bg-color);
+    border-radius: 20px;
+    box-shadow: var(--shadow-neumorphic);
+    overflow: hidden;
+    margin: 20px auto; /* Center the dashboard container */
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 240px;
+    padding: 20px;
+    background-color: var(--bg-color); /* Matches main background for soft integration */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.1); /* Slight shadow to separate from main content */
+    flex-shrink: 0; /* Prevent sidebar from shrinking */
+}
+
+.sidebar-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.05); /* Subtle separator */
+}
+
+.sidebar-header .logo {
+    max-width: 100%;
+    height: auto;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-color-light);
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.sidebar-nav li a i {
+    margin-right: 15px;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-nav li.active a {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 4px 4px 8px rgba(0,0,0,0.2);
+}
+
+.sidebar-nav li a:hover {
+    background-color: var(--bg-color-light); /* Lighter background on hover */
+}
+
+.sidebar-nav li.active a:hover {
+    background-color: var(--primary-color-dark); /* Darker primary on active hover */
+}
+
+/* --- Main Content Area (where the form will be) --- */
+.main-content {
+    flex-grow: 1;
+    padding: 20px 40px;
+    background-color: #F0F0F3; /* Slightly different background for main content */
+    border-top-left-radius: 30px;
+    border-bottom-left-radius: 30px;
+    box-shadow: inset 8px 8px 16px var(--shadow-dark), inset -8px -8px 16px var(--shadow-light);
+    overflow-y: auto; /* Enable scrolling for content */
+}
+
+/* --- Form Styles --- */
+form {
+    /* Removed 'position: relative; left: 19%;' as the sidebar-main-content layout handles positioning */
+    max-width: 800px;
+    margin: 40px auto; /* Center the form within the main-content area */
+    background: var(--bg-color);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow-neumorphic);
+}
+
+form center img { /* Logo at the top of the form */
+    margin-bottom: 20px;
+}
+
+form p {
+    text-align: center;
+    color: var(--text-color-light);
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+form p b {
+    color: var(--text-color); /* Make bold text slightly darker */
+}
+
+/* --- Input Fields (Text and Date) --- */
+input[type="text"],
+input[type="date"] {
+    width: calc(100% - 30px); /* Account for padding */
+    padding: 15px;
+    height: auto;
+    border: none;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    background: var(--bg-color);
+    box-shadow: var(--shadow-neumorphic-inset); /* Inset shadow */
+    color: var(--text-color);
+    outline: none;
+    transition: all 0.2s ease-in-out;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus {
+    box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light), 0 0 0 2px var(--primary-color-light);
+}
+
+/* --- Checkbox and Radio Groups --- */
+input[type="checkbox"] {
+    /* Basic styling for checkboxes, neumorphic typically doesn't alter checkboxes significantly */
+    margin-right: 8px;
+    vertical-align: middle;
+    appearance: none; /* Hide default checkbox */
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    background-color: var(--bg-color);
+    box-shadow: 2px 2px 5px var(--shadow-dark), -2px -2px 5px var(--shadow-light);
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="checkbox"]:checked {
+    background-color: var(--primary-color);
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.3); /* Inner shadow when checked */
+}
+
+input[type="checkbox"]:checked::after {
+    content: '\2713'; /* Checkmark symbol */
+    display: block;
+    color: white;
+    font-size: 14px;
+    text-align: center;
+    line-height: 20px;
+}
+
+.radio {
+    margin-bottom: 15px;
+    margin-top: 20px;
+}
+
+.radio label { /* Style label for radio/checkbox groups */
+    margin-bottom: 10px; /* Space below the label for the options */
+}
+
+/* --- Labels --- */
+label {
+    display: block;
+    margin-top: 25px; /* Spacing above label */
+    margin-bottom: 8px; /* Spacing below label */
+    font-weight: 800;
+    color: var(--text-color); /* Use general text color for clarity */
+}
+
+/* --- Image in Form (Cachet et signature) --- */
+form img {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    display: block; /* Ensure image takes its own line */
+    margin-left: auto;
+    margin-right: auto; /* Center the image */
+    border-radius: 8px;
+    box-shadow: var(--shadow-small); /* Subtle shadow for images */
+}
+
+/* --- Horizontal Rule --- */
+hr {
+    border: none;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    margin: 30px 0;
+}
+
+/* --- Buttons --- */
+button, .button { /* Apply styles to both button tag and .button class */
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px; /* Pill-like shape */
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+    text-decoration: none; /* For the <a> tag */
+    text-align: center;
+    display: inline-flex; /* Allows icon and text alignment if any */
+    align-items: center;
+    justify-content: center;
+    gap: 8px; /* Space between text and icon if any */
+    margin-top: 30px; /* Space above buttons */
+}
+
+button[type="submit"] { /* Primary action button */
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+    margin-right: 15px; /* Space between buttons */
+}
+
+button[type="submit"]:hover {
+    box-shadow: 3px 3px 8px var(--shadow-dark), -3px -3px 8px var(--shadow-light), 0 0 0 2px var(--primary-color-light);
+    transform: translateY(-2px);
+}
+
+.button { /* Secondary action button (e.g., Retour) */
+    background: var(--bg-color);
+    color: var(--primary-color);
+    box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+}
+
+.button:hover {
+    box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light);
+    color: var(--primary-color-dark);
+    transform: translateY(1px); /* Slight press effect on hover */
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column; /* Stack sidebar and main content vertically */
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        padding: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Shadow at the bottom */
+    }
+
+    .sidebar-header {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-nav ul {
+        display: flex; /* Make nav items horizontal for small screens */
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .sidebar-nav li {
+        margin: 5px 10px;
+    }
+
+    .sidebar-nav li a {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+    .main-content {
+        padding: 20px;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 30px; /* Add radius to top right for new layout */
+    }
+
+    form {
+        margin: 20px auto;
+        left: 0; /* Reset left positioning */
+        max-width: 95%; /* Adjust max-width for smaller screens */
+    }
+
+    button, .button {
+        width: 100%; /* Full width buttons on small screens */
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}

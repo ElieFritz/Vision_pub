@@ -1,0 +1,1708 @@
+/* Variables */
+:root {
+    --digitad-red: #016ae5; /* Correction: C'est maintenant un rouge vif */
+    --dark-grey-text: #333;
+    --medium-grey-text: #555;
+    --light-grey-border: #eee;
+    --digitad-yellow-hover: #102e8d; /* Ajout d'une couleur pour le hover de certains boutons */
+    /* --- NOUVELLES VARIABLES POUR UNE MEILLEURE CONSISTENCE --- */
+    --white: #fff;
+    --background-light-grey: #f8f8f8; /* Déjà utilisé pour body, mais explicitons */
+}
+
+/* Styles généraux */
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: var(--dark-grey-text);
+    line-height: 1.6;
+    background-color: var(--background-light-grey); /* Utilisation de la variable */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background-color: transparent; /* S'assure que les boutons n'ont pas de fond par défaut */
+}
+
+/* Barre supérieure (Top Bar) */
+.top-bar {
+    background-color: var(--white); /* Utilisation de la variable */
+    border-bottom: 1px solid var(--light-grey-border);
+    padding: 8px 40px;
+    display: flex;
+    justify-content: flex-end; /* Aligné à droite */
+    align-items: center;
+    font-size: 13px;
+    color: var(--medium-grey-text);
+}
+
+.top-bar-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.top-bar-content a {
+    color: var(--medium-grey-text);
+    transition: color 0.3s ease;
+}
+
+.top-bar-content a:hover {
+    color: var(--digitad-red);
+}
+
+.top-bar-content .phone {
+    color: var(--digitad-red);
+    font-weight: 600;
+}
+
+
+/* --- Styles pour le Main Header --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: var(--white); /* Utilisation de la variable */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: relative;
+    z-index: 100;
+}
+
+.main-header .logo {
+    display: flex;
+    align-items: center;
+    color: var(--digitad-red); /* Si du texte Digitad est ajouté */
+}
+
+.main-header .logo img {
+    height: 62px; 
+    vertical-align: middle;
+    width: 165px;
+}
+
+/* --- NOUVEAU: Conteneur pour le bouton d'évaluation desktop et le bouton burger --- */
+.header-right-elements {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* Ou ajustez l'espacement souhaité */
+}
+
+
+.main-header .nav-links {
+    display: flex; /* Par défaut, sur desktop, le menu de navigation est visible et en ligne */
+    align-items: center;
+    gap: 25px;
+    /* transition pour l'ouverture/fermeture sur mobile, sera utilisé par JS */
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+/* Styles pour les liens de navigation simples (Succès, Culture, Ressources, EN) */
+.main-header .nav-links a {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--medium-grey-text);
+    transition: color 0.3s ease;
+    padding: 5px 0;
+    white-space: nowrap;
+}
+
+.main-header .nav-links a:hover {
+    color: var(--digitad-red);
+}
+
+/* Styles pour les éléments <select> (si vous en conservez pour Expertise) */
+.main-header .nav-links .dropdown-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: none;
+    border: none;
+    font-family: 'Montserrat', sans-serif; /* Assure la même police */
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--medium-grey-text);
+    padding: 5px 20px 5px 0;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    transition: color 0.3s ease;
+    /* Flèche SVG en gris par défaut */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="%23888" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 5px center;
+    background-size: 10px;
+    white-space: nowrap;
+}
+
+.main-header .nav-links .dropdown-toggle:hover,
+.main-header .nav-links .dropdown-toggle:focus {
+    color: var(--digitad-red);
+    /* Flèche SVG en rouge au survol/focus */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="%23E60000" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>');
+}
+
+/* --- Styles pour le menu déroulant "Forfaits" --- */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-btn {
+    background: none;
+    border: none;
+    font-family: 'Montserrat', sans-serif; /* Assure la même police */
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--medium-grey-text);
+    padding: 5px 20px 5px 0;
+    cursor: pointer;
+    outline: none;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+    /* Flèche SVG en gris par défaut */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="%23888" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 5px center;
+    background-size: 10px;
+}
+
+.dropdown-btn:hover, .dropdown.active .dropdown-btn {
+    color: var(--digitad-red);
+    /* Flèche SVG en rouge au survol/active */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="%23E60000" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>');
+}
+
+.dropdown-content {
+    display: none; 
+    position: absolute;
+    background-color: #ffff;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 5px;
+    top: calc(100% + 5px);
+    left: 0;
+    padding: 10px;
+}
+
+.dropdown-content a {
+    color: var(--medium-grey-text);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.dropdown-content a:hover {
+    background-color: #ddd;
+    color: var(--digitad-red);
+}
+
+/* Montre le menu déroulant quand le parent .dropdown a la classe 'active' (via JS) */
+.dropdown.active .dropdown-content {
+    display: block;
+}
+
+/* Bouton d'évaluation GÉNÉRAL 
+.evaluation-button {
+    background-color: var(--digitad-red);
+    color: var(--white); 
+    padding: 12px 25px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    text-transform: uppercase;
+    font-size: 14px;
+    white-space: nowrap;
+    display: inline-flex; 
+    align-items: center;
+    justify-content: center;
+}
+
+.evaluation-button:hover {
+    background-color: #102e8d;
+    color: #ffff; 
+} */
+
+.cta-button-header {
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+    font-weight: bold;
+    transition: 0.8s ease;
+    width: 200px;
+}
+
+.nav-links .cta-button-heade {
+    background-color: #147aff;
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+    font-weight: bold;
+    transition: 0.8s ease;
+    width: 200px;
+}
+
+.nav-links .cta-button-heade:hover {
+    background-color: #102e8d;
+    color: #fff;
+}
+
+
+/* --- NOUVEAU: Gestion de la visibilité des boutons d'évaluation --- */
+.desktop-only-button {
+    display: inline-flex; /* Visible sur desktop */
+}
+
+.mobile-only-button {
+    display: none; /* Masqué sur desktop */
+}
+
+/* --- NOUVEAU: Burger Menu --- */
+.burger-menu-toggle {
+    display: none; /* Masqué par défaut sur desktop */
+    width: 30px;
+    height: 24px;
+    position: relative;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 0;
+    background: none;
+    border: none;
+    z-index: 101; /* Au-dessus du menu déployé mais sous l'en-tête */
+}
+
+.burger-icon {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--dark-grey-text);
+    border-radius: 2px;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Animation du burger en croix */
+.burger-menu-toggle.open .burger-icon:nth-child(1) {
+    transform: translateY(10.5px) rotate(45deg);
+}
+
+.burger-menu-toggle.open .burger-icon:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu-toggle.open .burger-icon:nth-child(3) {
+    transform: translateY(-10.5px) rotate(-45deg);
+}
+
+
+/* --- Styles Hero Section --- */
+.hero {
+    position: relative;
+    height: 520px;
+    background-image: url('../images/PhotoEns.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.hero-breadcrumb {
+    position:relative; /* Revert to absolute for exact positioning */
+    top: -90px; /* Adjusted to be visible within hero and not overlap header */
+    left: 40px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.hero-breadcrumb a {
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.3s ease;
+}
+
+.hero-breadcrumb a:hover {
+    color: #fff;
+}
+
+.hero-breadcrumb span {
+    color: #fff;
+    font-weight: 500;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.hero p {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 40px;
+}
+
+.hero .btn-contact {
+    background-color: var(--digitad-red);
+    color: #fff;
+    padding: 15px 35px;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    text-transform: uppercase;
+}
+
+.hero .btn-contact:hover {
+    background-color: var(--digitad-yellow-hover);
+    color: #ffff;
+}
+
+/* --- Styles Content Section (under hero) --- */
+.content-section {
+    background-color: var(--white); /* Utilisation de la variable */
+    padding: 5px 0 40px;
+    max-width: 900px;
+    text-align: center;
+    position: relative;
+    margin-top: -60px;
+    margin-left: auto;
+    margin-right: auto;
+    z-index: 50;
+    box-shadow: 0 -5px 10px rgba(0,0,0,0.05);
+    border-radius: 8px;
+}
+
+.content-section .container {
+    padding-top: 5px;
+}
+
+.content-section h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--digitad-red);
+    margin-bottom: 2px;
+    padding-bottom: 15px;
+    position: relative;
+}
+
+.content-section p {
+    font-size: 13px;
+    color: #666;
+    max-width: 850px;
+    margin: 0 auto;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.content-section p strong {
+    color: var(--dark-grey-text);
+    font-weight: 600;
+}
+
+.content-section p a {
+    color: var(--digitad-red);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* --- Pricing Plans Section --- */
+/* --- Votre CSS existant (non modifié, pour référence) --- */
+.pricing-plans-section {
+    background-color: var(--background-light-grey);
+    padding: 80px 0;
+    margin-top: -20px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--dark-grey-text);
+    margin-bottom: 10px;
+}
+
+.contract-duration-selector {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 50px;
+}
+
+.duration-button {
+    background-color: var(--white);
+    border: 1px solid var(--light-grey-border);
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--medium-grey-text);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.duration-button:hover {
+    border-color: var(--digitad-red);
+    color: var(--digitad-red);
+}
+
+.duration-button.active {
+    background-color: var(--digitad-red);
+    color: var(--white);
+    border-color: var(--digitad-red);
+}
+
+/* VOTRE RÈGLE ACTUELLE POUR pricing-cards-wrapper (pour desktop) */
+.pricing-cards-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+.pricing-cards-wrapper .swiper-wrapper {
+    display: contents; /* Fait en sorte que les swiper-slide soient des enfants directs de la grille */
+}
+
+.pricing-card {
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+}
+
+.pricing-card.premium {
+    border: 2px solid var(--digitad-red);
+    transform: translateY(-20px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    z-index: 2;
+}
+
+.card-header {
+    background-color: #f5f5f5;
+    padding: 25px 20px;
+    border-bottom: 1px solid var(--light-grey-border);
+    text-align: center;
+}
+
+.pricing-card.premium .card-header {
+    background-color: var(--digitad-red);
+    color: var(--white);
+    border-bottom-color: var(--digitad-red);
+}
+
+.card-header .plan-type {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: block;
+    color: var(--medium-grey-text);
+}
+.pricing-card.premium .card-header .plan-type {
+    color: var(--white);
+}
+
+.card-header .price-block {
+    margin-top: 10px;
+}
+
+.card-header .price {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--digitad-red);
+}
+.pricing-card.premium .card-header .price {
+    color: var(--white);
+}
+
+.card-header .per-month {
+    font-size: 14px;
+    color: var(--medium-grey-text);
+    font-weight: 500;
+    margin-left: 5px;
+}
+.pricing-card.premium .card-header .per-month {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.card-body {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.criteria-list {
+    margin-bottom: 15px;
+    border-bottom: 1px dashed var(--light-grey-border);
+    padding-bottom: 20px;
+}
+.criteria-list:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.criteria-list.pricing-bottom {
+    border-top: 1px dashed var(--light-grey-border);
+    padding-top: 20px;
+    margin-top: 5px;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+.criteria-list.pricing-bottom h3 {
+    color: var(--digitad-red);
+}
+.criteria-list.pricing-bottom .value {
+    font-size: 22px;
+}
+
+.criteria-list h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--medium-grey-text);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.criteria-list .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 15px;
+    color: var(--dark-grey-text);
+    text-align: left;
+}
+
+.criteria-list .label {
+    flex-grow: 1;
+    font-weight: 500;
+}
+
+.criteria-list .value {
+    font-weight: 400;
+    color: #666;
+    text-align: right;
+    flex-shrink: 0;
+}
+.criteria-list .value.bold {
+    font-weight: 600;
+    color: var(--dark-grey-text);
+}
+
+.criteria-list .icon {
+    font-size: 18px;
+    width: 20px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.criteria-list .checked .icon {
+    color: #4CAF50;
+}
+
+.criteria-list .unchecked .icon {
+    color: #F44336;
+}
+
+.card-footer {
+    padding: 25px 20px;
+    background-color: #f5f5f5;
+    text-align: center;
+    border-top: 1px solid var(--light-grey-border);
+}
+.pricing-card.premium .card-footer {
+    background-color: var(--digitad-red);
+    border-top-color: var(--digitad-red);
+}
+
+.btn-contact-card {
+    background-color: var(--digitad-red);
+    color: var(--white);
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+.pricing-card.premium .btn-contact-card {
+    background-color: var(--white);
+    color: var(--digitad-red);
+}
+
+.btn-contact-card:hover {
+    background-color: var(--digitad-yellow-hover);
+    color: #ffff;
+}
+.pricing-card.premium .btn-contact-card:hover {
+    background-color: #f0f0f0;
+}
+
+
+/* --- NOUVELLES RÈGLES CSS POUR LE CARROUSEL SWIPER SUR MOBILE --- */
+
+/* Masque la pagination et les flèches Swiper sur desktop par défaut */
+.pricing-plans-section .swiper-pagination,
+.pricing-plans-section .swiper-button-prev,
+.pricing-plans-section .swiper-button-next {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    /* Annule la grille sur mobile pour permettre à Swiper de fonctionner */
+    .pricing-cards-wrapper {
+        display: block; /* Important pour que Swiper prenne le contrôle */
+        overflow: hidden; /* Cache le contenu qui déborde de la vue */
+        padding-bottom: 40px; /* Espace pour la pagination Swiper */
+        /* Supprime les règles de max-width et margin: 0 auto; sur mobile si elles gênent */
+        max-width: 500px;
+        margin: 0;
+    }
+
+    /* Le wrapper de Swiper doit s'afficher en flex pour que les slides glissent */
+    .pricing-cards-wrapper .swiper-wrapper {
+        display: flex; /* Ceci est crucial pour Swiper */
+    }
+
+    /* Chaque slide Swiper doit avoir une largeur définie pour le carrousel */
+    .pricing-cards-wrapper .swiper-slide {
+        width: 80% !important; /* Ajustez cette largeur selon votre préférence sur mobile */
+        flex-shrink: 0; /* Empêche la slide de rétrécir */
+        margin-right: 20px; /* Espace entre les slides sur mobile */
+        box-sizing: border-box; /* Inclut padding et border dans la largeur */
+        
+        /* Réinitialise les transformations spécifiques à .premium sur mobile si elles posent problème dans le carrousel */
+        transform: none !important;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08) !important; /* Revenir à l'ombre par défaut */
+    }
+
+    /* Ajuste le card-header de la carte premium pour qu'il ne soit pas rouge sur mobile pour une meilleure visibilité dans le carrousel */
+    /* OU, vous pouvez choisir de le laisser rouge si vous le préférez */
+    /* .pricing-card.premium .card-header {
+        background-color: #f5f5f5;
+        color: var(--medium-grey-text);
+    }
+    .pricing-card.premium .card-header .plan-type,
+    .pricing-card.premium .card-header .price {
+        color: var(--digitad-red);
+    }
+    .pricing-card.premium .card-header .per-month {
+        color: var(--medium-grey-text);
+    } */
+
+
+    /* Affiche la pagination de Swiper sur mobile */
+    .pricing-plans-section .swiper-pagination {
+        display: block; /* Rends la pagination visible */
+        position: absolute; /* Positionne la pagination par rapport au conteneur Swiper */
+        bottom: 0; /* Alignement en bas */
+        left: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Styles pour les points de pagination */
+    .swiper-pagination-bullet-active {
+        background-color: var(--digitad-red) !important; /* Couleur du point actif */
+    }
+}
+
+/* Assurez-vous que les slides s'affichent correctement sur desktop si Swiper est désactivé */
+@media (min-width: 769px) {
+    /* S'assure que le wrapper Swiper reprend la disposition grille */
+    .pricing-cards-wrapper {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* Retour à 3 colonnes sur desktop */
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: flex-start; /* Retour à l'alignement flex-start */
+    }
+    /* Les slides n'ont plus de largeur fixe et l'espacement est géré par le gap de la grille */
+    .pricing-cards-wrapper .swiper-slide {
+        width: auto !important;
+        margin-right: 0 !important;
+        /* Réapplique le transform si besoin pour la carte premium */
+        /* .pricing-card.premium { transform: translateY(-20px); } */
+    }
+    /* Masque les éléments de navigation Swiper sur desktop */
+    .pricing-plans-section .swiper-pagination,
+    .pricing-plans-section .swiper-button-prev,
+    .pricing-plans-section .swiper-button-next {
+        display: none;
+    }
+}
+
+/* --- FAQ Section --- */
+.faq-section {
+    background-color: var(--background-light-grey); /* Utilisation de la variable */
+    padding: 80px 0;
+}
+
+.faq-container {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.faq-left-column {
+    flex: 1;
+    max-width: 450px;
+    text-align: center;
+}
+
+.faq-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--digitad-red);
+    margin-bottom: 30px;
+    line-height: 1.2;
+    text-align: left;
+}
+
+.faq-image-wrapper {
+    margin-bottom: 25px;
+}
+
+.faq-image-wrapper img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.faq-description {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.btn-contact-faq {
+    background-color: var(--digitad-red);
+    color: var(--white); /* Utilisation de la variable */
+    padding: 14px 30px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-left: 0;
+}
+
+.btn-contact-faq:hover {
+    background-color: #102e8d;
+    color: #ffff;
+}
+
+.faq-right-column {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.faq-item {
+    background-color: var(--white); /* Utilisation de la variable */
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.faq-question {
+    display: flex;
+    align-items: center;
+    padding: 20px 25px;
+    cursor: pointer;
+    background-color: var(--white); /* Utilisation de la variable */
+    border-bottom: 1px solid #f0f0f0;
+}
+.faq-item.open .faq-question {
+    border-bottom: none;
+}
+
+.faq-question h3 {
+    flex-grow: 1;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--medium-grey-text);
+    margin: 0;
+}
+.faq-item.open .faq-question h3 {
+    color: var(--digitad-red);
+}
+
+.toggle-icon {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--digitad-red);
+    margin-right: 15px;
+    transition: transform 0.3s ease;
+}
+.faq-item.open .toggle-icon {
+    transform: rotate(45deg); /* Change l'icône en X pour l'état ouvert */
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+}
+
+.faq-answer p {
+    padding: 0 25px 20px;
+    font-size: 15px;
+    color: #666;
+    margin: 0;
+}
+
+/* --- CTA Section (Call to Action) --- */
+.cta-section {
+    position: relative;
+    background-image: url('../images/PhotoEns.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+.cta-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.cta-content {
+    position: relative;
+    z-index: 2;
+    background-color: var(--white); /* Utilisation de la variable */
+    color: var(--dark-grey-text);
+    padding: 40px 60px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    max-width: 650px;
+    text-align: center;
+}
+
+.cta-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    line-height: 1.3;
+    color: var(--digitad-red);
+}
+
+.btn-cta {
+    background-color: var(--digitad-red);
+    color: var(--white); /* Utilisation de la variable */
+    padding: 15px 35px;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-cta:hover {
+    background-color: #102e8d;
+    color: #ffff;
+}
+
+/* --- Footer --- */
+.main-footer {
+    background-color: #f8f8f8;
+    color: #ccc;
+    padding: 60px 0 20px;
+    font-size: 15px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.2fr 1.6fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-col h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: black; /* Utilisation de la variable */
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.footer-logo img {
+    height: 80px; /* Adjust as needed for your logo */
+    width: 200px; /* Adjust as needed for your logo */
+    margin-bottom: 25px;
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-list li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-start;
+    line-height: 1.4;
+    color: #000;
+}
+
+.contact-list li i {
+    margin-right: 10px;
+    font-size: 18px;
+    color: var(--digitad-red);
+    margin-top: 2px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+    color: black;
+    transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+    color: var(--digitad-red);
+}
+
+.follow-us-title {
+    margin-top: 30px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links li a {
+    font-size: 20px;
+    color: #ccc;
+    transition: color 0.3s ease;
+}
+
+.social-links li a i {
+    color: #016ae5;
+}
+
+.social-links li a:hover {
+    color: var(--digitad-red);
+}
+
+.footer-newsletter p {
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    color: #000;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.newsletter-form input[type="email"] {
+    padding: 12px 15px;
+    border: 1px solid #444;
+    background-color: #333;
+    color: #fff;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.newsletter-form input[type="email"]::placeholder {
+    color: #888;
+}
+
+.btn-subscribe {
+    background-color: var(--digitad-red);
+    color: var(--white); /* Utilisation de la variable */
+    padding: 12px 15px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-subscribe:hover {
+    background-color: #102e8d;
+    color: #ffff;
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+}
+
+.footer-bottom .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p {
+    margin: 0;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.social-icons-bottom {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons-bottom a {
+    font-size: 18px;
+    color: #888;
+    transition: color 0.3s ease;
+}
+
+.social-icons-bottom a:hover {
+    color: var(--digitad-red);
+}
+
+
+
+/* --- RESPONSIVE DESIGN GLOBALE --- */
+
+/* Adaptations pour les écrans de taille moyenne (ex: ordinateurs portables, grandes tablettes) */
+@media (max-width: 1024px) {
+    .main-header, .top-bar {
+        padding: 10px 20px;
+    }
+    .main-header .nav-links {
+        gap: 15px;
+    }
+    .main-header .nav-links a,
+    .main-header .nav-links .dropdown-toggle,
+    .main-header .nav-links .dropdown-btn {
+        font-size: 14px;
+    }
+    .main-header .nav-links .dropdown-toggle,
+    .main-header .nav-links .dropdown-btn {
+        padding: 5px 15px 5px 0;
+        background-position: right 2px center;
+    }
+
+    .dropdown-content {
+        min-width: 160px;
+    }
+
+    .hero {
+        height: 450px;
+    }
+    .hero h1 {
+        font-size: 44px;
+    }
+    .hero p {
+        font-size: 18px;
+    }
+    .hero-breadcrumb {
+        left: 20px;
+        top: 15px; /* Adjust if needed */
+    }
+
+    .content-section {
+        margin-top: -60px;
+        padding: 40px 0 60px;
+    }
+    .content-section h2 {
+        font-size: 30px;
+    }
+    .content-section p {
+        font-size: 16px;
+        padding: 0 15px;
+    }
+
+    .pricing-cards-wrapper {
+        padding: 0 20px;
+        grid-template-columns: 1fr 1fr; /* 2 colonnes sur ces tailles d'écran */
+    }
+    .pricing-card.premium {
+        transform: translateY(0); /* Désactiver le décalage sur les écrans plus petits */
+    }
+
+    .faq-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 50px;
+    }
+    .faq-left-column {
+        max-width: 600px;
+        text-align: center;
+    }
+    .faq-title {
+        text-align: center;
+        font-size: 30px;
+    }
+    .faq-description {
+        text-align: center;
+    }
+    .btn-contact-faq {
+        margin: 0 auto;
+    }
+    .faq-right-column {
+        width: 100%;
+        max-width: 600px;
+    }
+    .faq-question {
+        padding: 18px 20px;
+    }
+    .faq-question h3 {
+        font-size: 17px;
+    }
+    .toggle-icon {
+        font-size: 20px;
+        margin-right: 10px;
+    }
+    .faq-answer p {
+        padding: 0 20px 15px;
+        font-size: 14px;
+    }
+
+    .cta-content {
+        padding: 30px 40px;
+        max-width: 550px;
+    }
+    .cta-title {
+        font-size: 28px;
+    }
+    .btn-cta {
+        font-size: 16px;
+        padding: 12px 30px;
+    }
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+    .footer-col {
+        margin-bottom: 20px;
+    }
+    .footer-bottom .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .footer-bottom p {
+        order: 2;
+    }
+    .social-icons-bottom {
+        order: 1;
+    }
+}
+
+/* Adaptations pour les tablettes et petits ordinateurs portables */
+@media (max-width: 992px) { /* Changement du point de rupture pour aligner avec le comportement burger */
+    .top-bar {
+        justify-content: center;
+        text-align: center;
+        padding: 8px 15px;
+    }
+    .top-bar-content {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .main-header {
+        /* Maintenir le display flex, mais le logo et header-right-elements seront côte à côte */
+        padding: 15px 20px;
+    }
+
+    /* --- Gérer le menu de navigation pour le mobile (caché par défaut) --- */
+    .main-header .nav-links {
+        display: none; /* Masqué par défaut sur mobile, sera affiché par JS */
+        flex-direction: column; /* Les liens s'empilent verticalement */
+        align-items: flex-start; /* Aligner les liens à gauche */
+        position: absolute;
+        top: 100%; /* Juste sous l'en-tête */
+        left: 0;
+        width: 100%;
+        background-color: #f9f9f9da;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        padding: 15px 0; /* Ajuster le padding global du menu */
+        border-top: 1px solid var(--light-grey-border);
+        z-index: 99; /* Moins que le burger toggle (101) mais au-dessus du reste */
+        max-height: 0; /* Pour l'animation d'ouverture/fermeture */
+        overflow: hidden;
+        transition: max-height 0.3s ease-out, opacity 0.3s ease-out; /* Ajout d'opacité */
+        opacity: 0;
+    }
+
+    /* --- Afficher le menu quand la classe 'open' est ajoutée par JS --- */
+    .main-header .nav-links.open {
+        display: flex; /* Révèle le menu */
+        max-height: 600px; /* Valeur suffisamment grande pour tous les éléments */
+        opacity: 1;
+    }
+
+    /* --- Afficher le bouton burger --- */
+    .burger-menu-toggle {
+        display: flex; /* Le bouton burger devient visible */
+    }
+
+    /* --- Gestion de la visibilité des boutons d'évaluation --- */
+    .desktop-only-button {
+        display: none; /* Masque le bouton desktop sur mobile */
+    }
+    .mobile-only-button {
+        display: flex; /* Affiche le bouton mobile DANS le menu burger */
+        width: calc(100% - 40px); /* Ajuster la largeur pour le padding */
+        text-align: center; /* Centrer le texte du bouton */
+        padding: 12px 20px; /* Padding pour le bouton dans le menu */
+        margin: 10px 20px 0 20px; /* Marge pour le centrer dans le menu, espace en haut */
+        border-radius: 5px; /* Garder les bords arrondis */
+        justify-content: center; /* Centrer horizontalement le contenu du bouton */
+    }
+
+
+    /* Styles des liens et dropdowns à l'intérieur du menu burger */
+    .main-header .nav-links a,
+    .main-header .nav-links .dropdown-toggle,
+    .main-header .nav-links .dropdown-btn {
+        width: 90%;
+        padding: 12px 20px; /* Padding pour les éléments de menu */
+        text-align: right;
+        background-position: left 10px center; /* Positionne la flèche plus à droite */
+        font-size: 15px; /* Taille de police cohérente */
+      /*  border-bottom: 1px solid #f0f0f0;  Séparateur entre les liens */
+        color: var(--dark-grey-text); /* Couleur des liens dans le menu mobile */
+    }
+
+    .main-header .nav-links a:last-of-type,
+    .main-header .nav-links .mobile-only-button:last-child {
+        border-bottom: none; /* Pas de bordure pour le dernier élément */
+    }
+
+    /* En mode mobile, le dropdown doit prendre toute la largeur et ne pas être absolu */
+    .dropdown {
+        width: 100%;
+        background-color: #f9f9f908;
+    }
+
+    .main-header .dropdown-btn {
+        position: relative;
+        right: -30px;
+    }
+    .dropdown-content {
+        position: static; /* Retire le positionnement absolu en mobile */
+        width: 100%; /* Prend toute la largeur */
+        box-shadow: none; /* Pas d'ombre en mode déplié */
+        border-radius: 0;
+       /* border-top: 1px solid #eee;  Petite séparation */
+        padding: 0; /* Retire le padding vertical pour les éléments de menu en colonne */
+        background-color: #f0f0f02f; /* Un fond légèrement différent pour les sous-liens */
+        max-height: 0; /* Pour l'animation d'ouverture/fermeture */
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+    }
+    /* S'assurer que le contenu du dropdown est visible quand 'active' est présent */
+    .dropdown.active .dropdown-content {
+        max-height: 250px; /* Ajustez si vous avez beaucoup de sous-liens */
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .nav-links .dropdown-content a{
+        color: #33333381;
+    }
+
+
+    .dropdown-content a {
+        padding: 10px 30px; /* Indentation plus profonde pour les sous-liens */
+        background-color: #f0f0f01c;
+        font-size: 14px;
+        color: var(--medium-grey-text);
+    }
+    .dropdown-content a:last-child {
+        border-bottom: none;
+    }
+
+    .dropdown.active .dropdown-btn {
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="%23E60000" viewBox="0 0 24 24"><path d="M7 14l5-5 5 5z"/></svg>'); /* Flèche vers le haut */
+        background-size: 30px 30px; 
+        background-repeat: no-repeat;   
+    }
+
+   .dropdown:not(.active) .dropdown-btn {
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="%23888" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>'); /* Flèche vers le bas */
+        background-size: 30px 30px;
+        background-repeat: no-repeat;
+    }
+
+    .hero {
+        height: 380px;
+    }
+    .hero h1 {
+        font-size: 32px;
+    }
+    .hero p {
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+    .hero .btn-contact {
+        padding: 12px 25px;
+        font-size: 16px;
+    }
+    .hero-breadcrumb {
+        top: 15px;
+        left: 15px;
+    }
+
+    .content-section {
+        margin-top: -40px;
+        padding: 30px 0 50px;
+    }
+    .content-section h2 {
+        font-size: 26px;
+    }
+    .content-section p {
+        font-size: 15px;
+    }
+
+    .pricing-plans-section {
+        padding: 50px 0;
+    }
+    .section-title {
+        font-size: 22px;
+        margin-bottom: 30px;
+    }
+    .contract-duration-selector {
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 40px;
+    }
+    .duration-button {
+        width: 80%;
+        margin: 0 auto;
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+    .pricing-cards-wrapper {
+        grid-template-columns: 1fr; /* Une seule colonne sur mobile */
+        max-width: 500px;
+        gap: 1px;
+    }
+    .pricing-card {
+        margin-bottom: 30px;
+    }
+    .card-header .plan-type {
+        font-size: 18px;
+    }
+    .card-header .price {
+        font-size: 38px;
+    }
+    .criteria-list h3 {
+        font-size: 14px;
+    }
+    .criteria-list .item {
+        font-size: 14px;
+        padding: 6px 0;
+    }
+    .criteria-list .value.bold {
+        font-size: 14px;
+    }
+    .criteria-list.pricing-bottom .value {
+        font-size: 20px;
+    }
+    .btn-contact-card {
+        padding: 10px 25px;
+        font-size: 15px;
+    }
+
+    .faq-section {
+        padding: 50px 0;
+    }
+    .faq-title {
+        font-size: 26px;
+        margin-bottom: 25px;
+    }
+    .faq-description {
+        font-size: 15px;
+    }
+    .btn-contact-faq {
+        padding: 12px 25px;
+        font-size: 15px;
+    }
+    .faq-question h3 {
+        font-size: 16px;
+    }
+
+    .cta-section {
+        height: 350px;
+    }
+    .cta-content {
+        padding: 25px 30px;
+        max-width: 90%;
+    }
+    .cta-title {
+        font-size: 24px;
+    }
+    .btn-cta {
+        font-size: 15px;
+        padding: 10px 25px;
+    }
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding-bottom: 30px;
+    }
+    .footer-col {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    .footer-col h3 {
+        margin-bottom: 15px;
+    }
+    .footer-logo {
+        margin: 0 auto 20px;
+    }
+    .contact-list, .footer-links ul, .social-links, .newsletter-form {
+        align-items: center;
+    }
+    .contact-list li, .footer-links ul li {
+        justify-content: center;
+    }
+    .social-links {
+        justify-content: center;
+    }
+    .newsletter-form input, .btn-subscribe {
+        width: 90%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    .footer-bottom p, .social-icons-bottom {
+        width: 100%;
+        justify-content: center;
+    }
+
+     .header-right-elements .cta-button-header {
+        background-color: #016ae5;
+        color: #fff;
+        padding: 7px;
+        border-radius: 7px;
+        font-size: 15px;
+        padding: 11px 10px;
+        width: 110px;
+        box-shadow: 0 2px 5px  rgba(0, 0, 0, 0.463);
+    }
+
+ .cta-button-heade {
+        display: none;
+        background-color: #016ae5;
+        color: #fff;
+        padding: 7px;
+        border-radius: 7px;
+        font-size: 15px;
+        padding: 11px 10px;
+        width: 110px;
+        box-shadow: 0 2px 5px  rgba(0, 0, 0, 0.463);
+    }
+}
+
+
+/* Adaptations pour les petits smartphones */
+@media (max-width: 480px) {
+    .main-header .logo img {
+        height: 55px;
+    }
+    .top-bar a{
+        display: none;
+    }
+    .main-header .nav-links a,
+    .main-header .nav-links .dropdown-toggle,
+    .main-header .nav-links .dropdown-btn {
+        font-size: 13px;
+        padding: 10px 15px; /* Ajuster le padding pour les petits écrans */
+    }
+    .mobile-only-button { /* Spécifique pour le bouton mobile */
+        font-size: 13px;
+        padding: 10px 20px;
+        width: calc(100% - 30px); /* Ajuster la largeur pour le padding */
+        margin: 10px 15px 0 15px; 
+    }
+
+    .hero {
+        height: 300px;
+        padding: 10px;
+    }
+    .hero h1 {
+        font-size: 26px;
+    }
+    .hero p {
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+    .hero .btn-contact {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    .hero-breadcrumb {
+        top: 10px;
+        left: 10px;
+    }
+
+    .content-section {
+        margin-top: -30px;
+        padding: 25px 0 40px;
+    }
+    .content-section h2 {
+        font-size: 22px;
+    }
+    .content-section p {
+        font-size: 14px;
+    }
+
+    .pricing-card {
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+    .card-header .price {
+        font-size: 32px;
+    }
+    .card-body {
+        padding: 15px;
+    }
+    .criteria-list .item {
+        font-size: 13px;
+    }
+    .criteria-list .value.bold {
+        font-size: 13px;
+    }
+
+    .faq-title {
+        font-size: 22px;
+    }
+    .faq-image-wrapper img {
+        border-radius: 5px;
+    }
+    .faq-description {
+        font-size: 14px;
+    }
+    .btn-contact-faq {
+        width: 100%;
+        max-width: 250px;
+    }
+    .faq-question {
+        padding: 15px;
+    }
+    .faq-question h3 {
+        font-size: 14px;
+    }
+    .toggle-icon {
+        font-size: 18px;
+    }
+    .faq-answer p {
+        padding: 0 15px 15px;
+        font-size: 13px;
+    }
+
+    .cta-section {
+        height: 300px;
+    }
+    .cta-content {
+        padding: 20px 25px;
+    }
+    .cta-title {
+        font-size: 20px;
+    }
+    .btn-cta {
+        font-size: 14px;
+        padding: 8px 20px;
+    }
+    .main-footer {
+        padding: 40px 0 15px;
+    }
+    .footer-col h3 {
+        font-size: 15px;
+    }
+    .contact-list li, .footer-links ul li, .footer-newsletter p {
+        font-size: 13px;
+    }
+    .newsletter-form input, .btn-subscribe {
+        font-size: 14px;
+    }
+    .social-icons-bottom a {
+        font-size: 16px;
+    }
+
+}
+

@@ -1,0 +1,881 @@
+/* ==========================================================================
+   Styles pour les très grands écrans (min-width: 1400px)
+   Ces styles s'appliquent au-dessus de 1400px, optimisant l'espace sur les grands moniteurs.
+   ========================================================================== */
+@media (max-width: 1400px) {
+    .main-content-wrapper {
+        padding: 30px 50px;
+    }
+
+    .article-card {
+        width: 100%; /* S'assure que les cartes d'article occupent toute la largeur disponible dans leur conteneur */
+    }
+
+    .articles-section h2 {
+        font-size: 28px;
+    }
+    
+}
+
+/* ==========================================================================
+   Styles pour les grands écrans (max-width: 1200px)
+   Ciblage des ordinateurs portables de taille moyenne et des grandes tablettes en paysage.
+   ========================================================================== */
+@media (max-width: 1200px) {
+    /* En-tête */
+    .header-top-bar {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+    .social-icons {
+        margin-bottom: 10px;
+    }
+    .header-utility-nav {
+        margin-top: 10px;
+    }
+    .site-title-large .Titre {
+        font-size: 40px;
+    }
+    .nav-links-desktop a {
+        padding: 8px 12px;
+        font-size: 1em;
+    }
+
+    /* Contenu principal et barre latérale */
+    .main-content-wrapper {
+        flex-direction: column; /* Empile le contenu principal et la sidebar */
+        align-items: center; /* Centre les éléments empilés */
+        padding: 20px;
+    }
+    .actualites-section,
+    .sidebar {
+        flex: none; /* Annule la flexibilité pour prendre la largeur définie */
+        width: 100%;
+        max-width: 900px; /* Limite la largeur du contenu principal et de la sidebar */
+        min-width: unset; /* Annule toute contrainte minimale de largeur */
+    }
+    .sidebar {
+        position: static; /* Supprime le positionnement sticky */
+        top: auto;
+        max-height: none;
+        overflow-y: visible;
+        margin-top: 30px; /* Ajoute un espace entre l'article et la sidebar */
+    }
+
+    /* Grille des articles */
+    .articles-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* S'adapte mieux avec des cartes de 300px minimum */
+        justify-content: center; /* Centre les cartes dans la grille */
+    }
+    .article-card {
+        flex-direction: column; /* Empile l'image et le contenu de la carte */
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        max-width: 600px; /* Limite la largeur des cartes individuelles */
+        margin-left: auto;
+        margin-right: auto; /* Centre les cartes */
+    }
+    .article-card-image {
+        width: 100%;
+        height: 220px;
+        border-radius: 10px 10px 0 0; /* Coins arrondis seulement en haut */
+    }
+    .article-card-content {
+        padding: 20px;
+    }
+    .article-tags {
+        justify-content: center; /* Centre les tags sous l'article */
+    }
+
+    /* Carrousel d'introduction */
+    .intro-card {
+        width: 100%;
+        max-width: 900px;
+    }
+    .carousel-container.horizontal-carousel {
+        height: auto;
+    }
+    .carousel-item img {
+        height: 250px;
+    }
+    .carousel-item .carousel-text {
+        font-size: 1.1em;
+        padding: 20px 15px 10px;
+    }
+}
+
+/* ==========================================================================
+   Styles pour les tablettes et grands smartphones (max-width: 992px)
+   Ce breakpoint gère la transition vers une navigation mobile avec menu burger.
+   ========================================================================== */
+@media (max-width: 992px) {
+    /* Bannière et navigation */
+    .banner {
+        padding: 5px 20px;
+        align-items: center;
+        flex-direction: column;
+    }
+    .social-icons {
+        margin-bottom: 10px;
+    }
+    .nav-links { /* Peut être utilisé pour les liens généraux de la nav si elles ne sont pas cachées */
+        margin-top: 10px;
+    }
+    .Titre {
+        font-size: 28px;
+    }
+    .nav-links1 { /* Conteneur de navigation principal */
+        justify-content: space-between;
+        padding: 0 15px;
+    }
+    .nav-links1-content {
+        display: none; /* Cache la navigation de bureau principale */
+    }
+    .nav-actions-mobile {
+        display: flex; /* Affiche les actions mobiles (recherche, burger) */
+        align-items: center;
+        gap: 15px; /* Espace entre les éléments */
+        width: auto; /* Permet au contenu de dicter la largeur */
+        flex-shrink: 0; /* Empêche de rétrécir */
+    }
+    /* La recherche est cachée sur ce breakpoint pour laisser de la place au burger */
+    .nav-actions-mobile .recherche,
+    .nav-links1 .recherche {
+        display: none;
+    }
+
+    /* --- Menu Burger --- */
+    .burger-menu-toggle {
+        display: block; /* Affiche le bouton du menu burger */
+        background: transparent;
+        border: none;
+        color: #000; /* Couleur de l'icône du burger (définie ailleurs) */
+        font-size: 28px;
+        cursor: pointer;
+        padding: 0;
+        z-index: 1001; /* S'assure que le bouton est au-dessus de tout */
+    }
+    .burger-menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0; /* Le menu apparaît depuis la gauche */
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        display: none; /* Caché par défaut, sera "flex" par JS */
+        justify-content: flex-start; /* Aligne le contenu du menu à gauche */
+        align-items: flex-start; /* Aligne le contenu du menu en haut */
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .burger-menu-overlay.open {
+        display: flex; /* Rend l'overlay visible */
+        opacity: 1;
+    }
+    .burger-menu-content {
+        background-color: var(--white);
+        width: 80%;
+        max-width: 300px; /* Limite la largeur du menu */
+        height: 100%;
+        box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3); /* Ombre à droite du menu */
+        padding: 20px 0;
+        transform: translateX(-100%); /* Masqué hors écran à gauche */
+        transition: transform 0.3s ease-out; /* Animation de glissement */
+        position: relative;
+        overflow-y: auto; /* Permet le défilement si le contenu dépasse */
+    }
+    .burger-menu-overlay.open .burger-menu-content {
+        transform: translateX(0); /* Fait glisser le menu en place */
+    }
+    .burger-menu-content ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 40px;
+    }
+    .burger-menu-content ul li {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08); /* Séparateur entre les liens */
+    }
+    .burger-menu-content ul li:last-child {
+        border-bottom: none; /* Pas de séparateur sur le dernier lien */
+    }
+    .burger-menu-content ul li a {
+        display: block;
+        padding: 15px 25px;
+        color: var(--primary-blue);
+        text-decoration: none;
+        font-size: 1.1em;
+        transition: background-color 0.2s ease;
+    }
+    .burger-menu-content ul li a:hover,
+    .burger-menu-content ul li a.active {
+        background-color: rgba(0, 0, 0, 0.05);
+    }
+    .burger-menu-close {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        background: none;
+        border: none;
+        color: var(--primary-blue);
+        font-size: 30px;
+        cursor: pointer;
+        z-index: 1002; /* Au-dessus du menu et de l'overlay */
+    }
+    /* Fin Menu Burger */
+
+    /* Contenu principal (général) */
+    .main-content-wrapper {
+        padding: 15px;
+        gap: 25px; /* Espace entre les sections */
+    }
+    .actualites-section h2 {
+        font-size: 1.8em;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    .articles-grid {
+        grid-template-columns: 1fr; /* Une seule colonne d'articles */
+    }
+    .article-card-image {
+        height: 180px;
+    }
+    .article-card-content h3 {
+        font-size: 1.2em;
+    }
+    .article-date, .article-excerpt {
+        font-size: 0.9em;
+    }
+    .article-tags {
+        gap: 5px;
+        justify-content: center;
+    }
+    .article-tags a {
+        padding: 4px 8px;
+        font-size: 0.75em;
+    }
+    .pagination a, .pagination span {
+        padding: 8px 12px;
+        font-size: 0.9em;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        margin-top: 25px;
+    }
+    .podcast-section h2,
+    .a-lire-aussi-section h2 {
+        font-size: 1.4em;
+        margin-bottom: 15px;
+    }
+    .vertical-carousel-container {
+        height: 350px;
+    }
+    .vertical-carousel-item img {
+        max-height: 150px;
+    }
+
+    
+}
+
+/* ==========================================================================
+   Styles pour les smartphones (max-width: 767px)
+   Optimisation pour la plupart des téléphones mobiles.
+   ========================================================================== */
+@media (max-width: 767px) {
+    /* Bannière */
+    .banner {
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 15px;
+    }
+    .social-icons {
+        margin-bottom: 10px;
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+    .social-icons a {
+        margin: 0 10px;
+    }
+    .nav-links {
+        display: flex;
+        justify-content: center;
+        margin-top: 5px;
+        width: 100%;
+    }
+    .nav-links a {
+        margin: 0 10px;
+        font-size: 0.9em;
+    }
+    .Titre {
+        font-size: 26px;
+    }
+    .nav-links1 {
+        padding: 0 15px;
+    }
+    .nav-actions-mobile {
+        width: auto;
+        flex-shrink: 0;
+    }
+    /* La recherche reste cachée */
+    .nav-actions-mobile .recherche,
+    .nav-links1 .recherche {
+        display: none;
+    }
+    .burger-menu-toggle {
+        font-size: 1.3em; /* Ajuste la taille de l'icône du burger */
+    }
+
+    /* Contenu principal */
+    .main-content-wrapper {
+        padding: 15px;
+        gap: 20px;
+    }
+    .actualites-section h2 {
+        font-size: 1.6em;
+        margin-bottom: 15px;
+    }
+    .article-card {
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08); /* Ombre plus prononcée pour les cartes */
+        margin-bottom: 20px;
+        max-width: 100%;
+    }
+    .article-card-image {
+        height: 160px;
+    }
+    .article-card-content h3 {
+        font-size: 1.1em;
+        margin-bottom: 8px;
+    }
+    .article-date {
+        font-size: 0.8em;
+    }
+    .article-excerpt {
+        font-size: 0.85em;
+    }
+    .article-tags {
+        gap: 6px;
+        flex-wrap: wrap; /* Permet aux tags de s'enrouler sur plusieurs lignes */
+        justify-content: center;
+    }
+    .article-tags a {
+        padding: 4px 8px;
+        font-size: 0.7em;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        margin-top: 20px;
+    }
+    .podcast-section h2,
+    .a-lire-aussi-section h2 {
+        font-size: 1.3em;
+        margin-bottom: 15px;
+    }
+    .vertical-carousel-container {
+        height: 280px;
+    }
+    .vertical-carousel-item img {
+        max-height: 120px;
+        margin-bottom: 8px;
+    }
+    .vertical-carousel-item .carousel-text {
+        font-size: 0.85em;
+    }
+    .vertical-carousel-nav-btn {
+        font-size: 1em;
+        padding: 8px 0;
+    }
+
+    /* Articles "à lire aussi" */
+    .a-lire-aussi-card {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+    }
+    .a-lire-aussi-image {
+        width: 100%;
+        height: 100px;
+        margin-right: 0;
+        margin-bottom: 8px;
+    }
+    .a-lire-aussi-content h3 {
+        font-size: 13px;
+        margin-top: 5px;
+    }
+    .lire-l-article {
+        font-size: 10px;
+    }
+
+   
+}
+
+/* ==========================================================================
+   Styles pour les très petits smartphones (max-width: 480px)
+   Ajustements pour les appareils les plus compacts.
+   ========================================================================== */
+@media (max-width: 480px) {
+    /* Bannière et navigation */
+    .banner {
+        padding: 5px;
+        align-items: center;
+    }
+    .nav-links a {
+        margin: 0 8px;
+        font-size: 0.8em;
+    }
+    .nav-links1 {
+        padding: 0 10px;
+        flex-wrap: wrap; /* Permet aux éléments de wrapping */
+        justify-content: center;
+    }
+    .Titre {
+        font-size: 2em; /* Taille légèrement plus petite */
+        position: static;
+        transform: none;
+        width: auto;
+        text-align: center;
+        padding: 0;
+        box-sizing: content-box;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+    }
+    .nav-actions-mobile {
+        width: 100%; /* Prend toute la largeur */
+        margin-top: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: static;
+        z-index: auto;
+        display: flex;
+    }
+    /* La recherche reste cachée */
+    .nav-actions-mobile .recherche,
+    .nav-links1 .recherche {
+        display: none;
+    }
+    .burger-menu-toggle {
+        font-size: 1.3em;
+    }
+
+    /* Menu Burger (ajustements pour très petits écrans) */
+    .burger-menu-content {
+        width: 90%; /* Occupe plus de largeur sur très petits écrans */
+        max-width: 280px;
+    }
+    .burger-menu-content ul li a {
+        font-size: 1em;
+        padding: 12px 20px;
+    }
+    .burger-menu-close {
+        font-size: 28px;
+        top: 10px;
+        right: 15px;
+    }
+
+    /* Contenu principal et article */
+    .main-content-wrapper {
+        padding: 10px;
+        gap: 15px;
+    }
+    .actualites-section h2 {
+        font-size: 1.4em;
+    }
+    .article-card-image {
+        height: 130px;
+    }
+    .article-card-content {
+        padding: 10px;
+    }
+    .article-card-content h3 {
+        font-size: 1em;
+    }
+    .article-date, .article-excerpt {
+        font-size: 0.75em;
+    }
+    .article-tags a {
+        padding: 3px 6px;
+        font-size: 0.65em;
+    }
+
+    /* Section d'introduction (si présente) */
+    .technology-intro-section {
+        padding: 10px 0;
+    }
+    .technology-intro-section h1 {
+        font-size: 1.3em;
+        margin-bottom: 8px;
+    }
+    .intro-card {
+        width: 100%;
+        margin: 0 auto;
+    }
+    .carousel-container.horizontal-carousel {
+        height: 200px;
+    }
+    .carousel-item {
+        flex: 0 0 100%; /* Un seul élément par vue de carrousel */
+    }
+    .carousel-item img {
+        max-height: 150px;
+        object-fit: contain;
+    }
+    .carousel-nav-btn {
+        font-size: 1.1em;
+        padding: 4px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .carousel-nav-btn.prev {
+        left: 5px;
+    }
+    .carousel-nav-btn.next {
+        right: 5px;
+    }
+    .carousel-text {
+        font-size: 0.8em;
+        padding: 3px 8px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        margin-top: 10px;
+    }
+    .podcast-section h2,
+    .a-lire-aussi-section h2 {
+        font-size: 1em;
+        margin-bottom: 8px;
+    }
+    .vertical-carousel-container {
+        height: 220px;
+    }
+    .vertical-carousel-item img {
+        max-height: 100px;
+    }
+    .vertical-carousel-item .carousel-text {
+        font-size: 0.65em;
+    }
+    .vertical-carousel-nav-btn {
+        font-size: 0.8em;
+        padding: 5px 0;
+    }
+
+    /* Articles "à lire aussi" */
+    .a-lire-aussi-card {
+        padding-bottom: 5px;
+        margin-bottom: 5px;
+    }
+    .a-lire-aussi-image {
+        height: 70px;
+        margin-bottom: 3px;
+    }
+    .a-lire-aussi-content h3 {
+        font-size: 0.8em;
+        line-height: 1.2;
+    }
+    .lire-l-article {
+        font-size: 0.65em;
+    }
+
+}
+
+/* ==========================================================================
+   Styles pour les très très petits écrans (max-width: 390px)
+   Ajustements pour les smartphones les plus compacts, par exemple iPhone SE.
+   ========================================================================== */
+@media (max-width: 390px) {
+    /* Bannière */
+    .banner {
+        padding: 5px 8px;
+    }
+    .social-icons a {
+        font-size: 1.1em;
+        margin: 0 6px;
+    }
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 5px;
+        gap: 3px;
+    }
+    .nav-links a {
+        font-size: 0.75em;
+        padding: 3px 5px;
+        margin: 0 5px;
+    }
+    .Titre {
+        font-size: 1.8em;
+        padding: 0 5px;
+        line-height: 1.2;
+    }
+    .nav-links1 {
+        padding: 0 8px;
+        justify-content: space-between;
+    }
+    .nav-actions-mobile {
+        gap: 8px;
+    }
+    .nav-actions-mobile .recherche { /* Si la recherche réapparaît ici */
+        font-size: 1.2em;
+    }
+    .burger-menu-toggle {
+        font-size: 1.2em;
+    }
+
+    /* Menu Burger */
+    .burger-menu-content {
+        width: 85%;
+        max-width: 290px;
+    }
+    .burger-menu-content ul li a {
+        font-size: 1.05em;
+        padding: 14px 22px;
+    }
+    .burger-menu-close {
+        font-size: 29px;
+        top: 12px;
+        right: 18px;
+    }
+
+    /* Contenu principal et article */
+    .main-content-wrapper {
+        padding: 8px;
+        gap: 12px;
+    }
+    .article-detail-section {
+        padding: 0;
+    }
+    .article-full-title {
+        font-size: 1.2em;
+        line-height: 1.2;
+        margin-bottom: 10px;
+        padding: 0;
+    }
+    .article-meta {
+        font-size: 0.75em;
+        margin-bottom: 10px;
+    }
+    .article-full-image {
+        height: 120px;
+        margin-bottom: 10px;
+    }
+    .article-full-content {
+        font-size: 0.75em;
+        line-height: 1.4;
+        padding: 0;
+    }
+    .article-full-tags {
+        gap: 3px;
+        margin-top: 15px;
+    }
+    .article-full-tags a {
+        padding: 2px 4px;
+        font-size: 0.55em;
+    }
+
+    /* Section d'introduction */
+    .technology-intro-section {
+        padding: 15px 8px;
+    }
+    .technology-intro-section h1 {
+        font-size: 1.5em;
+        text-align: left;
+        margin-bottom: 12px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        margin-top: 15px;
+    }
+    .podcast-section h2,
+    .a-lire-aussi-section h2 {
+        font-size: 1.1em;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+    .vertical-carousel-container {
+        height: 170px;
+    }
+    .vertical-carousel-item img {
+        max-height: 70px;
+    }
+    .vertical-carousel-item .carousel-text {
+        font-size: 0.7em;
+    }
+    .vertical-carousel-nav-btn {
+        font-size: 0.9em;
+        padding: 6px 0;
+    }
+
+    /* Articles "à lire aussi" */
+    .a-lire-aussi-card {
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+    }
+    .a-lire-aussi-image {
+        height: 80px;
+        width: 100%;
+        margin-bottom: 5px;
+    }
+    .a-lire-aussi-content h3 {
+        font-size: 0.9em;
+    }
+    .lire-l-article {
+        font-size: 0.7em;
+    }
+
+}
+
+/* ==========================================================================
+   Styles pour les plus petits écrans (max-width: 344px)
+   Ajustements pour les appareils vraiment minuscules (ex: certains smartphones anciens).
+   ========================================================================== */
+@media (max-width: 344px) {
+    /* Bannière et navigation */
+    .banner {
+        padding: 5px 5px;
+    }
+    .social-icons {
+        margin-bottom: 8px;
+    }
+    .social-icons a {
+        font-size: 1em;
+        margin: 0 5px;
+    }
+    .nav-links {
+        flex-direction: column; /* Empile les liens de navigation principaux */
+        align-items: center;
+        margin-top: 5px;
+        gap: 3px;
+    }
+    .nav-links a {
+        font-size: 0.7em;
+        padding: 2px 4px;
+        margin: 0;
+    }
+    .Titre {
+        font-size: 1.5em;
+        word-break: break-word; /* Permet la coupure des mots pour les titres très longs */
+        padding: 0 5px;
+    }
+    .nav-links1 {
+        padding: 0 5px;
+        justify-content: space-between;
+    }
+    .nav-actions-mobile {
+        gap: 5px;
+    }
+    .nav-actions-mobile .recherche {
+        font-size: 1.1em;
+    }
+    .burger-menu-toggle {
+        font-size: 1.1em;
+    }
+
+    /* Menu Burger */
+    .burger-menu-content {
+        width: 90%;
+        max-width: 280px;
+    }
+    .burger-menu-content ul li a {
+        font-size: 1em;
+        padding: 12px 20px;
+    }
+    .burger-menu-close {
+        font-size: 28px;
+        top: 10px;
+        right: 15px;
+    }
+
+    /* Section d'introduction */
+    .technology-intro-section {
+        padding: 10px 0;
+    }
+    .technology-intro-section h1 {
+        font-size: 1.3em;
+        margin-bottom: 8px;
+    }
+
+    /* Contenu principal et article */
+    .main-content-wrapper {
+        padding: 5px;
+        gap: 10px;
+    }
+    .article-detail-section {
+        padding: 0;
+    }
+    .article-full-title {
+        font-size: 1.1em;
+        line-height: 1.2;
+        margin-bottom: 8px;
+        padding: 0;
+    }
+    .article-meta {
+        font-size: 0.7em;
+        margin-bottom: 8px;
+    }
+    .article-full-image {
+        height: 100px;
+        margin-bottom: 8px;
+    }
+    .article-full-content {
+        font-size: 0.7em;
+        line-height: 1.3;
+        padding: 0;
+    }
+    .article-full-tags {
+        gap: 2px;
+        margin-top: 10px;
+    }
+    .article-full-tags a {
+        padding: 1px 3px;
+        font-size: 0.5em;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        margin-top: 10px;
+    }
+    .podcast-section h2,
+    .a-lire-aussi-section h2 {
+        font-size: 1em;
+        margin-bottom: 8px;
+    }
+    .vertical-carousel-container {
+        height: 150px;
+    }
+    .vertical-carousel-item img {
+        max-height: 60px;
+    }
+    .vertical-carousel-item .carousel-text {
+        font-size: 0.65em;
+    }
+    .vertical-carousel-nav-btn {
+        font-size: 0.8em;
+        padding: 5px 0;
+    }
+
+    /* Articles "à lire aussi" */
+    .a-lire-aussi-card {
+        padding-bottom: 5px;
+        margin-bottom: 5px;
+    }
+    .a-lire-aussi-image {
+        height: 70px;
+        margin-bottom: 3px;
+    }
+    .a-lire-aussi-content h3 {
+        font-size: 0.8em;
+        line-height: 1.2;
+    }
+    .lire-l-article {
+        font-size: 0.65em;
+    }
+
+}

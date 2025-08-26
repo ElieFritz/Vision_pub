@@ -1,0 +1,2943 @@
+/* Variables */
+:root {
+    --digitad-red: #016ae5; /* Correction: C'est maintenant un rouge vif */
+    --dark-grey-text: #333;
+    --medium-grey-text: #555;
+    --light-grey-border: #eee;
+    --digitad-yellow-hover: #102e8d; /* Ajout d'une couleur pour le hover de certains boutons */
+    /* --- NOUVELLES VARIABLES POUR UNE MEILLEURE CONSISTENCE --- */
+    --white: #fff;
+    --background-light-grey: #f8f8f8; /* Déjà utilisé pour body, mais explicitons */
+}
+
+/* Styles généraux */
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: var(--dark-grey-text);
+    line-height: 1.6;
+    background-color: var(--background-light-grey); /* Utilisation de la variable */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background-color: transparent; /* S'assure que les boutons n'ont pas de fond par défaut */
+}
+
+/* Barre supérieure (Top Bar) */
+.top-bar {
+    background-color: var(--white); /* Utilisation de la variable */
+    border-bottom: 1px solid var(--light-grey-border);
+    padding: 8px 40px;
+    display: flex;
+    justify-content: flex-end; /* Aligné à droite */
+    align-items: center;
+    font-size: 13px;
+    color: var(--medium-grey-text);
+}
+
+.top-bar-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.top-bar-content a {
+    color: var(--medium-grey-text);
+    transition: color 0.3s ease;
+}
+
+.top-bar-content a:hover {
+    color: var(--digitad-red);
+}
+
+.top-bar-content .phone {
+    color: var(--digitad-red);
+    font-weight: 600;
+}
+
+
+/* --- Styles pour le Main Header --- */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: var(--white); /* Utilisation de la variable */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: relative;
+    z-index: 100;
+}
+
+.main-header .logo {
+    display: flex;
+    align-items: center;
+    color: var(--digitad-red); /* Si du texte Digitad est ajouté */
+}
+
+.main-header .logo img {
+    height: 62px; /* Hauteur de votre logo */
+    vertical-align: middle;
+    width: 165px;
+}
+
+/* --- NOUVEAU: Conteneur pour le bouton d'évaluation desktop et le bouton burger --- */
+.header-right-elements {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* Ou ajustez l'espacement souhaité */
+}
+
+
+.main-header .nav-links {
+    display: flex; /* Par défaut, sur desktop, le menu de navigation est visible et en ligne */
+    align-items: center;
+    gap: 25px;
+    /* transition pour l'ouverture/fermeture sur mobile, sera utilisé par JS */
+    transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+/* Styles pour les liens de navigation simples (Succès, Culture, Ressources, EN) */
+.main-header .nav-links a {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--medium-grey-text);
+    transition: color 0.3s ease;
+    padding: 5px 0;
+    white-space: nowrap;
+}
+
+.main-header .nav-links a:hover {
+    color: var(--digitad-red);
+}
+
+/* Styles pour les éléments <select> (si vous en conservez pour Expertise) */
+.main-header .nav-links .dropdown-toggle {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: none;
+    border: none;
+    font-family: 'Montserrat', sans-serif; /* Assure la même police */
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--medium-grey-text);
+    padding: 5px 20px 5px 0;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    transition: color 0.3s ease;
+    /* Flèche SVG en gris par défaut */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="%23888" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 5px center;
+    background-size: 10px;
+    white-space: nowrap;
+}
+
+.main-header .nav-links .dropdown-toggle:hover,
+.main-header .nav-links .dropdown-toggle:focus {
+    color: var(--digitad-red);
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="%23E60000" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>');
+}
+/*
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-btn {
+    background: none;
+    border: none;
+    font-family: 'Montserrat', sans-serif; 
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--medium-grey-text);
+    padding: 5px 20px 5px 0;
+    cursor: pointer;
+    outline: none;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="%23888" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 5px center;
+    background-size: 10px;
+}
+
+.dropdown-btn:hover, .dropdown.active .dropdown-btn {
+    color: var(--digitad-red);
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="%23E60000" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>');
+}
+
+.dropdown-content {
+    display: none; 
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 5px;
+    top: calc(100% + 5px); 
+    left: 0;
+    padding: 10px 0;
+}
+
+.dropdown-content a {
+    color: var(--medium-grey-text);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.dropdown-content a:hover {
+    background-color: #ddd;
+    color: var(--digitad-red);
+}
+
+.dropdown.active .dropdown-content {
+    display: block;
+}
+
+YBouton d'évaluation GÉNÉRAL */
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-btn {
+    background: none;
+    border: none;
+    font-family: 'Montserrat', sans-serif; /* Assure la même police */
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--medium-grey-text);
+    padding: 5px 20px 5px 0;
+    cursor: pointer;
+    outline: none;
+    transition: color 0.3s ease;
+    white-space: nowrap;
+    /* Flèche SVG en gris par défaut */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="%23888" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 5px center;
+    background-size: 10px;
+}
+
+.dropdown-btn:hover, .dropdown.active .dropdown-btn {
+    color: var(--digitad-red);
+    /* Flèche SVG en rouge au survol/active */
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="%23E60000" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>');
+}
+
+.dropdown-content {
+    display: none; /* Masqué par défaut */
+    position: absolute;
+    background-color: #ffff;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    padding: 30px;
+    border-radius: 5px;
+    top: calc(100% + 5px); /* Positionne juste sous le bouton avec un petit espace */
+    left: 0;
+    padding: 10px;
+}
+
+.dropdown-content a {
+    color: #555;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.dropdown-content a:hover {
+    background-color: #ddd;
+    color: var(--digitad-red);
+}
+
+/* Montre le menu déroulant quand le parent .dropdown a la classe 'active' (via JS) */
+.dropdown.active .dropdown-content {
+    display: block;
+}
+
+/* --- NOUVEAU: Gestion de la visibilité des boutons d'évaluation --- */
+.desktop-only-button {
+    display: inline-flex; /* Visible sur desktop */
+}
+
+.mobile-only-button {
+    display: none; /* Masqué sur desktop */
+}
+
+/* --- NOUVEAU: Burger Menu --- */
+.burger-menu-toggle {
+    display: none; /* Masqué par défaut sur desktop */
+    width: 30px;
+    height: 24px;
+    position: relative;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 0;
+    background: none;
+    border: none;
+    z-index: 101; /* Au-dessus du menu déployé mais sous l'en-tête */
+}
+
+.burger-icon {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--dark-grey-text);
+    border-radius: 2px;
+    transition: all 0.3s ease-in-out;
+}
+
+/* Animation du burger en croix */
+.burger-menu-toggle.open .burger-icon:nth-child(1) {
+    transform: translateY(10.5px) rotate(45deg);
+}
+
+.burger-menu-toggle.open .burger-icon:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-menu-toggle.open .burger-icon:nth-child(3) {
+    transform: translateY(-10.5px) rotate(-45deg);
+}
+
+/* --- Styles Hero Section --- */
+.hero {
+    position: relative;
+    height: 520px;
+    background-image: url('../images/PhotoEns.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+.hero-breadcrumb {
+    position: relative; 
+    top: -90px; 
+    left: 40px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.8);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.hero-breadcrumb a {
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.3s ease;
+}
+
+.hero-breadcrumb a:hover {
+    color: #fff;
+}
+
+.hero-breadcrumb span {
+    color: #fff;
+    font-weight: 500;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.hero p {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 40px;
+}
+
+.hero .btn-contact {
+    background-color: var(--digitad-red);
+    color: #fff;
+    padding: 15px 35px;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    text-transform: uppercase;
+}
+
+.hero .btn-contact:hover {
+    background-color: var(--digitad-yellow-hover);
+    color: #ffff;
+}
+
+.cta-button-header {
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+    font-weight: bold;
+    transition: 0.8s ease;
+    width: 200px;
+}
+
+.nav-links .cta-button-heade {
+    background-color: #147aff;
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+    font-weight: bold;
+    transition: 0.8s ease;
+    width: 200px;
+}
+
+.nav-links .cta-button-heade:hover {
+    background-color: #102e8d;
+    color: #fff;
+}
+
+.logo-carousel-section {
+    width: 100%; /* Le conteneur visible du carrousel */
+    padding: 30px 0;
+    background-color: #f8f8f8;
+    overflow: hidden; /* Cache tout ce qui dépasse du conteneur */
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo-carousel-track {
+    display: flex; /* Permet aux éléments de se placer côte à côte */
+    animation: scrollLogos 25s linear infinite; /* Nom de l'animation, durée, type, répétition */
+    width: fit-content; /* S'assure que la piste est assez large pour contenir tous les éléments */
+}
+
+.logo-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; /* Empêche les éléments de rétrécir */
+    width: 200px; /* Largeur fixe pour chaque élément du carrousel */
+    padding: 0 20px; /* Espacement interne */
+    text-align: center;
+    margin: 0 10px; /* Espacement entre les logos */
+}
+
+.logo-item img {
+    max-height: 60px; /* Ajuster la hauteur maximale du logo */
+    width: auto; /* Maintient le rapport d'aspect */
+    margin-bottom: 10px;
+    filter: grayscale(100%); /* Optionnel: rend les logos en noir et blanc */
+    opacity: 0.7; /* Légèrement transparent */
+    transition: all 0.3s ease; /* Transition douce pour l'effet au survol */
+}
+
+.logo-item img:hover {
+    filter: grayscale(0%); /* Retire le filtre noir et blanc au survol */
+    opacity: 1; /* Pleine opacité au survol */
+}
+
+.logo-item span {
+    font-size: 0.9em;
+    color: #666;
+    white-space: nowrap; /* Empêche le texte de passer à la ligne */
+}
+
+/* Définition de l'animation CSS */
+@keyframes scrollLogos {
+    0% {
+        transform: translateX(0); /* Commence à la position initiale */
+    }
+    100% {
+        /* Déplace la piste de 50% de sa largeur.
+           C'est essentiel car nous avons dupliqué les éléments.
+           Le point de fin de l'animation correspond au début de la deuxième série d'éléments,
+           ce qui crée une boucle sans accroc. */
+        transform: translateX(-50%);
+    }
+}
+
+/* Optionnel: Pause de l'animation au survol du carrousel */
+.logo-carousel-section:hover .logo-carousel-track {
+    animation-play-state: paused;
+}
+
+/* Média queries pour la responsivité (ajustement sur petits écrans) */
+@media (max-width: 768px) {
+    .logo-item {
+        width: 150px; /* Plus petit sur les écrans de tablette */
+        margin: 0 5px;
+    }
+    .logo-item img {
+        max-height: 50px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-item {
+        width: 120px; /* Encore plus petit sur les mobiles */
+        padding: 0 10px;
+    }
+    .logo-item img {
+        max-height: 40px;
+    }
+    .logo-item span {
+        font-size: 0.8em;
+    }
+    .logo-carousel-track {
+        animation-duration: 15s; /* Accélérer le défilement sur les petits écrans */
+    }
+
+    .main-header .logo img {
+        height: 60px;
+    }
+}
+
+/* Section Nos expertises */
+.expertises-section {
+    /* Padding général de la section, haut et bas */
+    padding: 80px 0;
+    /* Centrage du texte à l'intérieur de la section */
+    text-align: center;
+    /* Couleur de fond de la section */
+    background-color: #fff;
+}
+
+/* Style du titre principal "Nos expertises" */
+.expertises-section h2 {
+    /* Taille de la police pour le titre */
+    font-size: 2.8em;
+    /* Couleur principale, rouge vif comme la charte graphique */
+    color: #016ae5;
+    /* Espacement sous le titre */
+    margin-bottom: 20px;
+    /* Épaisseur de la police */
+    font-weight: bold;
+}
+
+/* Style du paragraphe d'introduction avant la description détaillée */
+.expertises-section .expertises-intro {
+    /* Taille de la police */
+    font-size: 1.2em;
+    /* Couleur du texte */
+    color: #333;
+    /* Espacement sous ce paragraphe */
+    margin-bottom: 20px;
+    /* Hauteur de ligne pour une meilleure lisibilité */
+    line-height: 1.6;
+}
+
+/* Style pour le texte mis en évidence (ex: les mots en rouge dans l'intro) */
+.expertises-section .expertises-intro strong {
+    /* Couleur spécifique pour le texte en gras dans l'intro */
+    color: #016ae5;
+}
+
+/* Style du paragraphe de description plus détaillée */
+.expertises-section .expertises-description {
+    /* Taille de la police */
+    font-size: 1em;
+    /* Couleur du texte */
+    color: #555;
+    /* Limite la largeur du paragraphe pour ne pas s'étendre trop sur les grands écrans */
+    max-width: 800px;
+    /* Centre le paragraphe horizontalement et ajoute un espacement en bas */
+    margin: 0 auto 50px auto;
+    /* Hauteur de ligne pour une meilleure lisibilité */
+    line-height: 1.6;
+}
+
+/* Conteneur de la grille pour les cartes d'expertise */
+.expertises-grid {
+    /* Utilise CSS Grid pour créer une mise en page en grille */
+    display: grid;
+    /* Définit les colonnes : s'adapte automatiquement, minimum 280px par colonne, prend l'espace restant */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    /* Espacement entre les lignes et les colonnes de la grille */
+    gap: 25px;
+    /* Limite la largeur maximale de la grille */
+    max-width: 1200px;
+    /* Centre la grille horizontalement et ajoute un espacement en bas */
+    margin: 0 auto 50px auto;
+}
+
+/* Style de chaque carte d'expertise individuelle */
+.expertise-card {
+    /* Couleur de fond de la carte */
+    background-color: #fff;
+    /* Bordure légère autour de la carte */
+    border: 1px solid #eee;
+    /* Padding interne de la carte */
+    padding: 30px;
+    /* Rayon des bords pour des coins légèrement arrondis */
+    border-radius: 8px;
+    /* Centre le texte à l'intérieur de la carte */
+    text-align: center;
+    /* Ombre subtile sous la carte */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    /* Transition douce pour les effets de survol */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Effet de survol sur la carte d'expertise */
+.expertise-card:hover {
+    /* Soulève légèrement la carte vers le haut */
+    transform: translateY(-5px);
+    /* Augmente l'intensité de l'ombre au survol */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Styles pour les icônes Font Awesome dans les cartes d'expertise */
+.expertise-card .icon-style {
+    /* Taille de la police de l'icône */
+    font-size: 32px;
+    /* Couleur initiale de l'icône (rouge) */
+    color: #016ae5;
+    /* Largeur et hauteur pour créer un conteneur carré */
+    width: 60px;
+    height: 60px;
+    /* Bordure rouge autour de l'icône */
+    border: 2px solid #016ae5;
+    /* Rend le conteneur de l'icône rond */
+    border-radius: 50%;
+    /* Utilise flexbox pour centrer l'icône à l'intérieur du cercle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Centre le cercle horizontalement et ajoute un espacement en bas */
+    margin: 0 auto 20px auto;
+    /* Fond initialement transparent */
+    background-color: transparent;
+    /* Transition douce pour les effets de survol */
+    transition: all 0.3s ease;
+}
+
+/* Effet de survol sur l'icône lorsque la carte est survolée */
+.expertise-card:hover .icon-style {
+    /* Le fond du cercle devient rouge */
+    background-color: #016ae5;
+    /* La couleur de l'icône devient blanche */
+    color: white;
+}
+
+/* Style du titre de chaque expertise (ex: STRATÉGIE, SEO) */
+.expertise-card h3 {
+    /* Taille de la police */
+    font-size: 1.4em;
+    /* Couleur du texte */
+    color: #333;
+    /* Espacement sous le titre de l'expertise */
+    margin-bottom: 15px;
+    /* Épaisseur de la police */
+    font-weight: bold;
+}
+
+/* Style du paragraphe de description de chaque expertise */
+.expertise-card p {
+    /* Taille de la police */
+    font-size: 0.95em;
+    /* Couleur du texte */
+    color: #666;
+    /* Hauteur de ligne pour une meilleure lisibilité */
+    line-height: 1.6;
+}
+
+/* Conteneur pour le bouton "Découvrir nos expertises" */
+.button-container {
+    /* Espacement au-dessus du bouton */
+    margin-top: 40px;
+}
+
+/* Style du bouton "Découvrir nos expertises" */
+.btn-discover-expertises {
+    /* Couleur de fond (rouge) */
+    background-color: #016ae5;
+    /* Couleur du texte (blanc) */
+    color: white;
+    /* Padding interne du bouton */
+    padding: 15px 30px;
+    /* Pas de bordure */
+    border: none;
+    /* Rayon des bords pour des coins arrondis */
+    border-radius: 5px;
+    /* Taille de la police */
+    font-size: 1.1em;
+    /* Épaisseur de la police */
+    font-weight: bold;
+    /* Supprime le soulignement par défaut des liens */
+    text-decoration: none;
+    /* Curseur de la souris */
+    cursor: pointer;
+    /* Transition douce pour l'effet de survol */
+    transition: background-color 0.3s ease;
+    /* Utilise flexbox pour aligner le texte et l'icône côte à côte */
+    display: inline-flex;
+    /* Centre les éléments verticalement */
+    align-items: center;
+    /* Espacement entre le texte et l'icône */
+    gap: 8px;
+}
+
+/* Effet de survol sur le bouton "Découvrir nos expertises" */
+.btn-discover-expertises:hover {
+    /* Couleur de fond plus foncée au survol */
+    background-color: #016ae5;
+}
+
+/* ======================================= */
+/* MEDIA QUERIES POUR LA RESPONSIVITÉ */
+/* ======================================= */
+
+/* Pour les écrans de taille moyenne (tablettes, ordinateurs portables) */
+@media (max-width: 992px) {
+    .expertises-grid {
+        /* Adapte la grille pour afficher 2 ou 3 colonnes sur des écrans plus petits */
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+/* Pour les écrans plus petits (tablettes verticales, certains smartphones) */
+@media (max-width: 768px) {
+    .expertises-section {
+        /* Réduit le padding de la section sur les petits écrans */
+        padding: 60px 20px;
+    }
+    .expertises-section h2 {
+        /* Réduit la taille du titre */
+        font-size: 2.2em;
+    }
+    .expertises-section .expertises-intro,
+    .expertises-section .expertises-description {
+        /* Réduit la taille du texte introductif */
+        font-size: 1em;
+        /* Ajuste l'espacement */
+        margin-bottom: 30px;
+        text-align: justify;
+    }
+    .expertises-grid {
+        /* Une seule colonne sur les écrans mobiles */
+        grid-template-columns: 1fr;
+        /* Ajuste l'espacement entre les cartes */
+        gap: 20px;
+    }
+    .expertise-card {
+        /* Ajuste le padding des cartes */
+        padding: 25px;
+    }
+}
+
+/* Pour les très petits écrans (smartphones) */
+@media (max-width: 480px) {
+    .expertises-section h2 {
+        /* Réduit encore plus la taille du titre */
+        font-size: 1.8em;
+    }
+    .btn-discover-expertises {
+        /* Ajuste le padding et la taille de police du bouton */
+        padding: 12px 25px;
+        font-size: 1em;
+    }
+}
+
+/* Section Notre démarche */
+.demarche-section {
+    padding: 80px 0;
+    text-align: center;
+    background-color: #f8f8f8; /* Fond légèrement gris pour cette section */
+}
+
+.demarche-section h2 {
+    font-size: 2.8em;
+    color: #016ae5; /* Rouge vif comme dans l'image*/
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.demarche-section .demarche-intro {
+    font-size: 1.2em;
+    color: #333;
+    margin-bottom: 40px;
+}
+
+/* Styles pour les onglets (buttons) */
+.demarche-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Espacement entre les boutons*/
+    margin-bottom: 40px;
+    flex-wrap: wrap; /* Permet aux onglets de passer à la ligne sur petits écrans */
+}
+
+.tab-button {
+    background-color: transparent;
+    border: 1px solid #ccc;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 0.95em;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap; /* Empêche le texte du bouton de passer à la ligne */
+}
+
+.tab-button:hover {
+    border-color: #102e8d; /* Bordure rouge au survol*/
+    color: #000; /* Texte rouge au survol*/
+}
+
+.tab-button.active {
+    background-color: #016ae5; /* Fond rouge pour l'onglet actif*/
+    color: white;
+    border-color: #016ae5;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Contenu des onglets */
+.demarche-content {
+    position: relative; /* Pour positionner les flèches du carrousel par rapport à ce conteneur */
+    max-width: 1200px; /* Limite la largeur du contenu du carrousel */
+    margin: 0 auto; /* Centre le contenu du carrousel */
+}
+
+.tab-panel {
+    display: none; /* Cache tous les panneaux par défaut*/
+    justify-content: center; /* Centre le carrousel si un seul item */
+    align-items: center;
+    position: relative; /* Pour le positionnement des flèches à l'intérieur */
+    padding: 0 50px; /* Espace pour les flèches sur les côtés */
+}
+
+.tab-panel.active {
+    display: flex; /* Affiche le panneau actif*/
+}
+
+/* Carrousel de cartes à l'intérieur de chaque panneau */
+.demarche-carousel {
+    display: flex;
+    overflow-x: auto; /* Permet le défilement horizontal*/
+    scroll-snap-type: x mandatory; /* Snap aux points de défilement */
+    -webkit-overflow-scrolling: touch; /* Améliore le défilement sur iOS */
+    gap: 25px; /* Espacement entre les cartes */
+    padding-bottom: 20px; /* Espace si une barre de défilement apparaît */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+
+.demarche-carousel::-webkit-scrollbar {
+    display: none; /* Cache la barre de défilement pour Webkit (Chrome, Safari) */
+}
+
+
+/* Styles des cartes individuelles */
+.demarche-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden; /* Cache les débordements de l'image */
+    text-align: left;
+    flex-shrink: 0; /* Empêche les cartes de rétrécir */
+    width: 320px; /* Largeur fixe pour les cartes (ajustez si besoin) */
+    scroll-snap-align: start; /* Permet au carrousel de s'aligner sur le début de chaque carte */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative; /* Pour le positionnement du tag */
+}
+
+.demarche-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.demarche-card img {
+    width: 100%;
+    height: 180px; /* Hauteur fixe pour les images*/
+    object-fit: cover; /* Recadre l'image pour couvrir la zone */
+    display: block;
+}
+
+.demarche-card .card-tag {
+    position: absolute;
+    top: 155px; /* Positionne le tag au-dessus de l'image, ajustez si height de l'image change*/
+    left: 20px;
+    background-color: #eee; /* Couleur de fond par défaut du tag */
+    color: #333;
+    padding: 5px 12px;
+    border-radius: 3px;
+    font-size: 0.8em;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Couleurs spécifiques pour les tags (ajoutez d'autres si besoin) */
+.demarche-card .strategy-tag { background-color: #016ae5; color: white; } /* Rouge*/
+.demarche-card .seo-tag { background-color: #016ae5; color: white; } /* Vert */
+.demarche-card .sem-tag { background-color: #016ae5; color: #333; } /* Jaune*/
+.demarche-card .social-tag { background-color: #102e8d; color: white; } /* Bleu */
+.demarche-card .sales-tag { background-color: #016ae5; color: white; } /* Violet */
+.demarche-card .analytics-tag { background-color: #016ae5; color: white; } /* Turquoise*/
+
+
+.demarche-card h4 {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #333;
+    margin: 20px 20px 10px 20px;
+    line-height: 1.3;
+}
+
+.demarche-card p {
+    font-size: 0.9em;
+    color: #666;
+    padding: 0 20px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.demarche-card .btn-learn-more {
+    display: block; /* Prend toute la largeur disponible */
+    background-color: #fff; /* Fond blanc */
+    color: #016ae5; /* Texte rouge */
+    border-top: 1px solid #eee; /* Bordure supérieure fine */
+    padding: 15px 20px;
+    text-align: right;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.demarche-card .btn-learn-more:hover {
+    background-color: #102e8d; /* Légèrement grisé au survol */
+    color: #ffffff;
+}
+
+/* Flèches de navigation du carrousel */
+.carousel-nav {
+    position: absolute;
+    top: 50%; /* Centre verticalement */
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid #eee;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2em;
+    color: #016ae5;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    z-index: 10; /* S'assure que les flèches sont au-dessus des cartes */
+    transition: all 0.3s ease;
+}
+
+.carousel-nav:hover {
+    background-color: #102e8d;
+    color: white;
+    border-color: #102e8d;
+}
+
+.prev-arrow {
+    left: 0; /* Positionnement à gauche, collé au bord du tab-panel */
+}
+
+.next-arrow {
+    right: 0; /* Positionnement à droite, collé au bord du tab-panel */
+}
+
+/* ======================================= */
+/* MEDIA QUERIES POUR LA RESPONSIVITÉ */
+/* ======================================= */
+
+@media (max-width: 1200px) {
+    .tab-panel {
+        padding: 0 30px; /* Réduit l'espace pour les flèches */
+    }
+}
+
+@media (max-width: 992px) {
+    .demarche-section h2 {
+        font-size: 2.5em;
+    }
+    .demarche-tabs {
+        gap: 10px;
+    }
+    .tab-button {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+    .demarche-card {
+        width: 300px; /* Ajuste la largeur des cartes */
+    }
+    .tab-panel {
+        padding: 0 20px; /* Réduit encore l'espace pour les flèches */
+    }
+}
+
+@media (max-width: 768px) {
+    .demarche-section {
+        padding: 60px 20px;
+    }
+    .demarche-section h2 {
+        font-size: 2em;
+    }
+    .demarche-section .demarche-intro {
+        font-size: 1em;
+        margin-bottom: 30px;
+    }
+    .demarche-tabs {
+        flex-direction: column; /* Les onglets s'empilent verticalement */
+        align-items: stretch; /* Les onglets prennent toute la largeur */
+        gap: 8px;
+    }
+    .tab-button {
+        padding: 12px;
+    }
+    .tab-panel {
+        padding: 0; /* Pas de padding pour le défilement tactile sur mobile */
+    }
+    .demarche-carousel {
+        justify-content: flex-start; /* Aligne les cartes au début sur mobile */
+        padding: 0 20px; /* Ajoute un padding interne au carrousel pour l'esthétique du défilement */
+        gap: 15px; /* Réduit l'espacement entre les cartes */
+    }
+    .demarche-card {
+        width: 90%; /* Les cartes prennent 90% de la largeur du parent */
+        max-width: 350px; /* Limite la taille max */
+        margin: 0; /* Retire les marges auto, le padding du carrousel gère l'espace */
+    }
+    .carousel-nav {
+        display: none; /* Cache les flèches sur mobile car le défilement est tactile */
+    }
+}
+
+@media (max-width: 480px) {
+    .demarche-section h2 {
+        font-size: 1.8em;
+    }
+    .demarche-card h4 {
+        font-size: 1.2em;
+    }
+    .demarche-card p {
+        font-size: 0.85em;
+    }
+}
+
+/* ======================================= */
+/* Section Vos Succès Sont Nos Succès */
+/* ======================================= */
+.success-section {
+    padding: 80px 0;
+    background-color: #fff; /* Fond blanc */
+}
+
+.success-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Centre les éléments verticalement */
+    gap: 50px; /* Espace entre les colonnes */
+    flex-wrap: wrap; /* Permet aux colonnes de passer à la ligne sur petits écrans */
+}
+
+.success-text-col {
+    flex: 1; /* Prend l'espace disponible */
+    min-width: 300px; /* Largeur minimale avant de passer à la ligne */
+    text-align: left;
+}
+
+.success-text-col h2 {
+    font-size: 2.8em;
+    color: #016ae5; /* Rouge vif comme dans l'image */
+    margin-bottom: 20px;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.success-text-col p {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.btn-contact-us {
+    display: inline-block;
+    background-color: #016ae5; /* Rouge */
+    color: white;
+    padding: 15px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+    margin-bottom: 30px;
+}
+
+.btn-contact-us:hover {
+    background-color: #102e8d; 
+    color: #ffff;
+}
+
+.google-review {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.google-review img {
+    height: 25px; /* Ajustez la taille du logo Google */
+    width: auto;
+}
+
+.google-review .stars {
+    color: #f9c424; /* Couleur or/jaune pour les étoiles */
+    font-size: 1.1em;
+}
+
+.google-review span {
+    font-size: 1em;
+    color: #666;
+}
+
+/* Colonne des vidéos */
+.success-videos-col {
+    flex: 1; /* Prend l'espace disponible */
+    min-width: 300px; /* Largeur minimale avant de passer à la ligne */
+    display: flex;
+    flex-direction: column; /* Les cartes s'empilent verticalement */
+    gap: 20px; /* Espace entre les cartes vidéo */
+    align-items: center; /* Centre les vidéos si elles ne prennent pas toute la largeur */
+}
+
+.video-card {
+    position: relative;
+    width: 100%;
+    max-width: 320px; 
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-5px);
+}
+
+.video-card img {
+    width: 100%;
+    height: 250px;
+    display: block;
+}
+
+.video-play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #016ae5; 
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2em;
+    border: 3px solid white; /* Petite bordure blanche */
+    transition: background-color 0.3s ease;
+}
+
+.video-card:hover .video-play-icon {
+    background-color: #102e8d; /* Rouge plus foncé au survol */
+}
+
+.video-info {
+    padding: 15px;
+    text-align: center;
+    background-color: #fff;
+}
+
+.video-info h4 {
+    font-size: 1.2em;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.video-info p {
+    font-size: 0.9em;
+    color: #777;
+}
+
+/* ======================================= */
+/* MEDIA QUERIES POUR LA RESPONSIVITÉ */
+/* ======================================= */
+
+@media (max-width: 992px) {
+    .success-text-col h2 {
+        font-size: 2.2em;
+    }
+    .success-content {
+        flex-direction: column; /* Les colonnes s'empilent sur les écrans plus petits */
+        text-align: center;
+    }
+    .success-text-col {
+        min-width: unset; /* Retire la largeur minimale */
+        width: 100%;
+    }
+    .success-videos-col {
+        min-width: unset; /* Retire la largeur minimale */
+        width: 100%;
+        align-items: center; /* Centre les cartes vidéo empilées */
+    }
+    .success-text-col .google-review {
+        justify-content: center; /* Centre les avis Google */
+    }
+}
+
+@media (max-width: 576px) {
+    .success-section {
+        padding: 40px 0;
+    }
+    .success-text-col h2 {
+        font-size: 1.8em;
+    }
+    .btn-contact-us {
+        padding: 12px 25px;
+        font-size: 0.9em;
+    }
+    .video-card {
+        max-width: 90%; /* Rend les cartes un peu plus petites sur très petits écrans */
+    }
+    .video-play-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.8em;
+    }
+}
+
+/* ======================================= */
+/* Section "À Propos" (Image d'équipe) */
+/* ======================================= */
+.about-us-hero {
+    position: relative;
+    width: 100%;
+    height: 700px; /* Ajustez la hauteur de la section si besoin */
+    overflow: hidden;
+    background-color: #f8f8f8;
+}
+
+.about-us-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.about-us-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top; /* Ajustez si votre image d'équipe nécessite un autre alignement */
+    display: block;
+}
+
+.about-us-overlay-content {
+    position: absolute; /* Positionne ce conteneur par rapport à .about-us-hero */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0 20px;
+    z-index: 2;
+}
+
+/* Bloc "80+ Experts" */
+.stats-box {
+    position: absolute; /* Positionnement absolu par rapport à .about-us-overlay-content */
+    top: 0; /* Distance du haut */
+    left: 0; /* Distance de la gauche */
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #016ae5;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 260px; 
+    height: 400px;
+    font-weight: bold;
+    line-height: 1.3;
+    z-index: 3;
+}
+
+.stat-number {
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+
+.stat-description {
+    font-size: 0.8em;
+    text-transform: uppercase;
+    color: #555;
+}
+
+/* Conteneur pour les blocs vidéo et "À propos" en bas à gauche */
+.bottom-left-stack {
+    position: absolute; /* Positionnement absolu par rapport à .about-us-overlay-content */
+    bottom: 0; /* Distance du bas */
+    left: 0; /* Distance de la gauche */
+    width: 700px; /* Augmente la largeur pour accueillir les deux blocs horizontalement */
+    z-index: 3;
+    display: flex; /* Utilise flexbox pour aligner les enfants horizontalement */
+    flex-direction: row; /* Alignement horizontal */
+    gap: 0; /* Espace entre la vidéo et le bloc "À propos" */
+    align-items: flex-end; /* Aligne les éléments par le bas (pour que le texte de l'à-propos colle à la vidéo) */
+}
+
+/* Bloc Vidéo (la vignette principale avec le bouton play) */
+.video-preview-box {
+    position: relative;
+    flex: 0 0 300px; /* Définit une largeur fixe pour la vidéo (400px) */
+    height: 350px; /* Hauteur fixe pour la vidéo */
+    background-color: #000;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    z-index: 2; /* S'assure qu'il est au-dessus du bloc "À propos" si chevauchement */
+    /* Pas de margin-bottom négative ici car les blocs sont côte à côte */
+}
+
+.video-preview-box video { /* Cible l'élément <video> directement */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.7; /* Légèrement sombre pour que l'icône de lecture ressorte */
+    transition: opacity 0.3s ease;
+}
+
+.video-preview-box:hover video { /* Survol de la vidéo */
+    opacity: 0.9;
+}
+
+.video-play-icon-large {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.9); /* Blanc semi-transparent */
+    color: #016ae5; /* Icône rouge */
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.video-preview-box:hover .video-play-icon-large {
+    background-color: #102e8d;;
+    color: white;
+}
+
+/* Bloc "À propos" */
+.about-text-box {
+    background-color: #000; /* Fond noir */
+    color: white;
+    padding: 30px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    text-align: left;
+    flex: 1; /* Prend l'espace restant dans bottom-left-stack */
+    min-width: 250px;
+    height: 290px; /* Largeur minimale pour que le texte ne soit pas trop compressé */
+    /* Pas de margin-top négative, car les blocs sont horizontaux */
+}
+
+.about-text-box h3 {
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.about-text-box p {
+    font-size: 1em;
+    line-height: 1.6;
+    color: #ccc; /* Couleur de texte légèrement grisée */
+}
+/* ======================================= */
+/* MEDIA QUERIES POUR LA RESPONSIVITÉ */
+/* ======================================= */
+
+/* Pour les écrans jusqu'à 1200px (grands laptops / petites tablettes horizontales) */
+@media (max-width: 1200px) {
+    .about-us-hero {
+        height: 650px; /* Ajuste la hauteur globale de la section */
+    }
+
+    .stats-box {
+        top: 30px; /* Ajuste la position du bloc stats */
+        left: 50px;
+        width: 220px; /* Réduit la largeur */
+        height: 100px; /* Réduit la hauteur */
+        padding: 15px; /* Ajuste le padding */
+    }
+    .stat-number {
+        font-size: 2em; /* Réduit la taille du texte */
+    }
+    .stat-description {
+        font-size: 0.75em; /* Réduit la taille du texte */
+    }
+
+    .bottom-left-stack {
+        bottom: 30px; /* Ajuste la position de la pile vidéo/texte */
+        left: 50px;
+        width: 580px; /* Réduit la largeur totale pour les deux blocs */
+        gap: 15px; /* Réduit l'espace entre la vidéo et le texte */
+    }
+    .video-preview-box {
+        flex: 0 0 280px; /* Ajuste la largeur fixe de la vidéo */
+        height: 280px; /* Ajuste la hauteur de la vidéo */
+    }
+    .video-play-icon-large {
+        width: 70px;
+        height: 70px;
+        font-size: 2.5em; /* Réduit la taille de l'icône play */
+    }
+    .about-text-box {
+        padding: 25px; /* Ajuste le padding du texte */
+        min-width: 220px; /* Ajuste la largeur minimale */
+        height: 235px; /* Ajuste la hauteur */
+    }
+    .about-text-box h3 {
+        font-size: 1.6em; /* Réduit la taille du titre */
+    }
+    .about-text-box p {
+        font-size: 0.9em; /* Réduit la taille du paragraphe */
+    }
+}
+
+/* Pour les écrans jusqu'à 992px (tablettes verticales / petits laptops) */
+@media (max-width: 992px) {
+    .about-us-hero {
+        height: 900px; /* Augmente la hauteur du hero pour accueillir les blocs empilés */
+        /* Supprime display: block; car il est déjà appliqué sur l'overlay-content */
+    }
+    .about-us-overlay-content {
+        position: static; /* Le plus important: retire le positionnement absolu */
+        height: auto; /* Permet à la hauteur de s'adapter au contenu */
+        padding: 20px; /* Conserve un padding général */
+        display: flex;
+        flex-direction: column; /* Empile le stats-box et le bottom-left-stack */
+        align-items: center; /* Centre les éléments empilés horizontalement */
+        justify-content: flex-start; /* Aligne au début verticalement */
+        gap: 30px; /* Espace entre les principaux blocs empilés */
+    }
+
+    /* Les blocs passent en positionnement statique et se centrent */
+    .stats-box,
+    .bottom-left-stack {
+        position: static; /* Retire le positionnement absolu */
+        margin: 0 auto; /* Centre les blocs horizontalement */
+        width: 90%; /* Prend une bonne partie de la largeur disponible */
+        max-width: 500px; /* Limite la largeur maximale */
+    }
+
+    .stats-box {
+        height: auto; /* Hauteur automatique pour s'adapter au contenu */
+        padding: 20px; /* Ajuste le padding */
+        margin-top: 20px; /* Ajoute un espace en haut */
+    }
+    .stat-number {
+        font-size: 2.2em; /* Ajuste la taille du texte */
+    }
+    .stat-description {
+        font-size: 0.8em; /* Ajuste la taille du texte */
+    }
+
+    .bottom-left-stack {
+        flex-direction: column; /* La vidéo et l'à-propos s'empilent aussi verticalement */
+        gap: 20px; /* Espace entre la vidéo et l'à-propos empilés */
+        align-items: center; /* Centre la vidéo et l'à-propos l'un par rapport à l'autre */
+        margin-bottom: 20px; /* Ajoute un espace en bas */
+    }
+
+    .video-preview-box {
+        flex: 0 0 auto; /* Permet à la vidéo de s'adapter */
+        width: 100%; /* Prend toute la largeur de son conteneur parent sur mobile */
+        height: 200px; /* Hauteur ajustée pour mobile */
+    }
+    .about-text-box {
+        width: 100%; /* Prend toute la largeur de son conteneur parent sur mobile */
+        min-width: unset; /* Retire la contrainte de largeur minimale */
+        height: auto; /* Hauteur automatique pour s'adapter au contenu */
+        padding: 25px; /* Ajuste le padding */
+    }
+    .about-text-box h3 {
+        font-size: 1.5em; /* Ajuste la taille du titre */
+    }
+    .about-text-box p {
+        font-size: 0.9em; /* Ajuste la taille du paragraphe */
+    }
+    .video-play-icon-large {
+        width: 60px;
+        height: 60px;
+        font-size: 2em; /* Ajuste la taille de l'icône */
+    }
+}
+
+/* Pour les écrans jusqu'à 768px (petites tablettes / grands smartphones) */
+@media (max-width: 768px) {
+    .about-us-hero {
+        height: 800px; /* Ajuste la hauteur */
+    }
+    .stats-box {
+        max-width: 300px; /* Limite la largeur */
+        padding: 15px; /* Ajuste le padding */
+    }
+    .stat-number {
+        font-size: 2em; /* Ajuste la taille du texte */
+    }
+    .stat-description {
+        font-size: 0.75em; /* Ajuste la taille du texte */
+    }
+
+    .bottom-left-stack {
+        max-width: 400px; /* Limite la largeur */
+    }
+    .video-preview-box {
+        height: 180px; /* Ajuste la hauteur */
+    }
+    .about-text-box {
+        padding: 20px; /* Ajuste le padding */
+    }
+    .about-text-box h3 {
+        font-size: 1.4em; /* Ajuste la taille du titre */
+    }
+    .about-text-box p {
+        font-size: 0.85em; /* Ajuste la taille du paragraphe */
+    }
+}
+
+/* Pour les écrans jusqu'à 480px (smartphones) */
+@media (max-width: 480px) {
+    .about-us-hero {
+        height: 700px; /* Ajuste la hauteur */
+    }
+    .about-us-overlay-content {
+        padding: 15px; /* Réduit le padding général */
+        gap: 20px; /* Réduit l'espacement */
+    }
+    .stats-box {
+        width: 95%; /* Prend plus de largeur */
+        max-width: 250px; /* Limite la largeur */
+        padding: 15px; /* Ajuste le padding */
+    }
+    .stat-number {
+        font-size: 1.8em; /* Réduit la taille du texte */
+    }
+    .stat-description {
+        font-size: 0.7em; /* Réduit la taille du texte */
+    }
+    .bottom-left-stack {
+        width: 95%; /* Prend plus de largeur */
+        gap: 15px; /* Réduit l'espacement */
+    }
+    .video-preview-box {
+        height: 150px; /* Réduit la hauteur */
+    }
+    .video-play-icon-large {
+        width: 50px;
+        height: 50px;
+        font-size: 1.8em; /* Réduit la taille de l'icône */
+    }
+    .about-text-box {
+        padding: 18px; /* Réduit le padding */
+    }
+    .about-text-box h3 {
+        font-size: 1.3em; /* Réduit la taille du titre */
+    }
+    .about-text-box p {
+        font-size: 0.8em; /* Réduit la taille du paragraphe */
+    }
+}
+
+/* ======================================= */
+/* Section "Pourquoi Digitad?" */
+/* ======================================= */
+.why-digitad-section {
+    padding: 80px 0;
+    background-color: #f8f8f8;
+    text-align: center;
+}
+
+.why-digitad-section h2 {
+    font-size: 2.5em;
+    color: #016ae5;
+    margin-bottom: 50px;
+    font-weight: bold;
+}
+
+.why-digitad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.reason-block {
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.reason-block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.reason-block .image-wrapper { /* Modifié de icon-wrapper à image-wrapper */
+    width: 60px;
+    height: 60px;
+    /* background-color: rgba(231, 76, 60, 0.1);  Retiré car on utilise des images */
+    border-radius: 50%; /* Image ronde */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px auto;
+    overflow: hidden; /* Important pour que l'image ne dépasse pas du cercle */
+}
+
+.reason-block .image-wrapper img { /* Style pour l'image */
+    width: 100%; /* L'image remplit le cercle */
+    height: 100%;
+    object-fit: cover; /* Recadre l'image pour remplir le conteneur */
+    /* object-position: center;  Optionnel: centre l'image dans le cercle */
+    display: block;
+}
+
+.reason-block h3 {
+    font-size: 1.3em;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.reason-block p {
+    font-size: 0.95em;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* ======================================= */
+/* MEDIA QUERIES POUR LA RESPONSIVITÉ */
+/* ======================================= */
+
+/* Pour les écrans jusqu'à 992px (tablettes) */
+@media (max-width: 992px) {
+    .why-digitad-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        max-width: 700px;
+    }
+
+    .why-digitad-section h2 {
+        font-size: 2em;
+        margin-bottom: 40px;
+    }
+    
+    .reason-block {
+        padding: 25px;
+    }
+    .reason-block .image-wrapper {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 15px;
+    }
+
+    .reason-block h3 {
+        font-size: 1.2em;
+        margin-bottom: 10px;
+    }
+    .reason-block p {
+        font-size: 0.9em;
+    }
+}
+
+/* Pour les écrans jusqu'à 768px (petites tablettes / grands smartphones) */
+@media (max-width: 768px) {
+    .why-digitad-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        max-width: 400px;
+    }
+
+    .why-digitad-section {
+        padding: 60px 0;
+    }
+
+    .why-digitad-section h2 {
+        font-size: 1.8em;
+        margin-bottom: 30px;
+    }
+    
+    .reason-block {
+        padding: 20px;
+    }
+    .reason-block .image-wrapper {
+        margin-bottom: 10px;
+    }
+    .reason-block h3 {
+        font-size: 1.1em;
+    }
+    .reason-block p {
+        font-size: 0.85em;
+    }
+}
+
+/* Pour les écrans jusqu'à 480px (smartphones) */
+@media (max-width: 480px) {
+    .why-digitad-section {
+        padding: 40px 0;
+    }
+    .why-digitad-section h2 {
+        font-size: 1.6em;
+        margin-bottom: 25px;
+    }
+    .reason-block {
+        padding: 15px;
+    }
+    .reason-block .image-wrapper {
+        width: 45px;
+        height: 45px;
+    }
+
+    .reason-block h3 {
+        font-size: 1em;
+    }
+    .reason-block p {
+        font-size: 0.8em;
+    }
+}
+
+/* ======================================= */
+/* Section "Les entreprises nous font confiance" */
+/* ======================================= */
+.trust-section {
+    position: relative;
+    left: -20px;
+    padding: 40px 0; /* Espacement vertical pour la section */
+    background-color: #f8f8f8;
+    text-align: center; /* Centre le titre */
+}
+
+.trust-section h2 {
+    font-size: 2.5em;
+    color: #016ae5; /* Couleur rouge Digitad */
+    margin-bottom: 60px; /* Plus d'espace sous le titre */
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.logos-grid {
+    display: grid;
+    /* Par défaut, 5 colonnes sur les grands écrans. */
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 10px;
+    align-items: center;
+    justify-items: center;
+}
+
+/*
+ * Styles pour les images individuelles de logo
+ * Assure que les images s'adaptent correctement à leurs conteneurs.
+ */
+.logo-item img {
+    max-width: 100%;
+    height: auto; /* Maintient les proportions */
+    display: block; /* Supprime l'espace sous l'image si elle est en ligne */
+    object-fit: contain;
+}
+
+
+/* ======================================= */
+/* MEDIA QUERIES POUR LA RESPONSIVITÉ */
+/* ======================================= */
+
+/* Pour les écrans jusqu'à 992px (tablettes) */
+@media (max-width: 992px) {
+    .trust-section h2 {
+        font-size: 2em;
+        margin-bottom: 50px;
+    }
+    .logos-grid {
+        grid-template-columns: repeat(3, 1fr); /* Passe à 3 colonnes */
+        gap: 15px; /* Réduit l'espacement */
+    }
+    .logo-item {
+        height: 70px; /* Ajuste la hauteur du conteneur de logo */
+    }
+}
+
+/* Pour les écrans jusqu'à 768px (petites tablettes / grands smartphones) */
+@media (max-width: 768px) {
+    .trust-section {
+        padding: 60px 0;
+    }
+    .trust-section h2 {
+        font-size: 1.8em;
+        margin-bottom: 40px;
+    }
+
+   .logos-grid {
+        grid-template-columns: repeat(2, 1fr); /* Passe à 2 colonnes sur mobile */
+        gap: 10px; /* Réduit encore l'espacement */
+        padding: 0 10px; /* Réduit le padding */
+    }
+
+    /* Gérer la classe 'cache-sur-mobile' */
+    .logo-item.cache-sur-mobile {
+        display: none; /* Cache les éléments avec cette classe sur mobile */
+    }
+
+
+}
+
+/* Pour les écrans jusqu'à 480px (smartphones) */
+@media (max-width: 480px) {
+    .trust-section {
+        padding: 40px 0;
+    }
+    .trust-section h2 {
+        font-size: 1.5em;
+        margin-bottom: 30px;
+    }
+    .logos-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 colonnes sur smartphones */
+        gap: 20px 5px;
+        max-width: 400px;
+        margin-left: 10px;
+    }
+    .logo-item {
+        height: 50px; /* Ajuste la hauteur du conteneur de logo */
+    }
+
+    
+}
+
+/* ======================================= */
+/* Section "Notre blogue" */
+/* ======================================= */
+.blog-section {
+    padding: 80px 0;
+    background-color: #fff;
+}
+
+.blog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 50px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 20px;
+}
+
+.blog-header h2 {
+    font-size: 2.5em;
+    color: #016ae5;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.blog-header p {
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.5;
+    max-width: 600px;
+    text-align: left;
+}
+
+.button-primary {
+    display: inline-block;
+    background-color: #016ae5;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
+}
+
+.button-primary:hover {
+    background-color: #102e8d;
+    color: #ffff;
+}
+
+.button-primary i {
+    margin-left: 8px;
+}
+
+.blog-content {
+    display: flex;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    align-items: flex-start;
+}
+
+.blog-categories {
+    flex: 0 0 250px;
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow: hidden; /* Assure que le contenu tronqué est caché initialement */
+
+    /* NOUVEAUTÉS POUR LE DÉFILEMENT */
+    max-height: 250px; /* Ajustez cette valeur pour définir la hauteur max du bloc de catégories */
+    overflow-y: auto; /* Active la barre de défilement verticale si le contenu dépasse */
+    /* Optionnel: personnaliser la barre de défilement pour les navigateurs Webkit */
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: #016ae5 #f0f0f0; /* Firefox */
+}
+
+/* Styles pour la barre de défilement (Webkit: Chrome, Safari, Edge) */
+.blog-categories::-webkit-scrollbar {
+    width: 5px; /* Largeur de la barre de défilement */
+}
+
+.blog-categories::-webkit-scrollbar-track {
+    background: #f0f0f0; /* Couleur de fond de la piste */
+    border-radius: 10px;
+}
+
+.blog-categories::-webkit-scrollbar-thumb {
+    background-color: #016ae5; /* Couleur du "pouce" de la barre de défilement */
+    border-radius: 10px;
+    border: 2px solid #f0f0f0; /* Espacement autour du pouce */
+}
+
+
+.category-item {
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95em;
+    color: #666;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-weight: 600;
+}
+
+.category-item:last-child {
+    border-bottom: none;
+}
+
+.category-item:hover,
+.category-item.active {
+    background-color: #016ae5;
+    color: #ffff;
+}
+
+.blog-articles-list {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.blog-article-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.article-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+}
+
+.article-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.play-icon-overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #016ae5;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8em;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.play-icon-overlay i {
+    margin-left: 2px;
+}
+
+.article-info {
+    padding: 20px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.article-date {
+    font-size: 0.8em;
+    color: #016ae5;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.article-info h3 {
+    font-size: 1.3em;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+.article-info p {
+    font-size: 0.9em;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.article-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-top: auto;
+}
+
+.article-meta span {
+    font-size: 0.85em;
+    color: #666;
+}
+
+.article-meta span i {
+    margin-right: 5px;
+    color: #016ae5;
+}
+
+.read-more {
+    font-size: 0.85em;
+    color: #016ae5;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.read-more:hover {
+    color: #102e8d;
+}
+
+.read-more i {
+    margin-left: 5px;
+}
+
+/* ======================================= */
+/* MEDIA QUERIES POUR LA RESPONSIVITÉ */
+/* ======================================= */
+
+/* Pour les écrans jusqu'à 992px (tablettes) */
+@media (max-width: 992px) {
+    .blog-header {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 40px;
+    }
+    .blog-header h2 {
+        font-size: 2em;
+    }
+    .blog-header p {
+        font-size: 1em;
+        margin-bottom: 20px;
+    }
+    .button-primary {
+        margin-right: auto;
+    }
+
+    .blog-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .blog-categories {
+        flex: none;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+        /* Sur mobile/tablette, on peut vouloir retirer la hauteur fixe et le défilement */
+        max-height: none; /* Retire la hauteur max */
+        overflow-y: visible; /* Rend le contenu visible */
+    }
+    .blog-articles-list {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    .blog-article-card {
+        flex-direction: row;
+    }
+    .article-image-wrapper {
+        flex: 0 0 180px;
+        height: auto;
+    }
+    .article-info {
+        padding: 15px;
+    }
+    .article-info h3 {
+        font-size: 1.2em;
+    }
+    .article-info p {
+        font-size: 0.85em;
+    }
+    .article-meta span, .read-more {
+        font-size: 0.8em;
+    }
+}
+
+/* Pour les écrans jusqu'à 768px (petits tablettes / grands smartphones) */
+@media (max-width: 768px) {
+    .blog-section {
+        padding: 60px 0;
+    }
+    .blog-header h2 {
+        font-size: 1.8em;
+    }
+    .blog-header p {
+        font-size: 0.95em;
+    }
+    .button-primary {
+        padding: 10px 20px;
+        font-size: 0.85em;
+    }
+    .blog-content {
+        gap: 25px;
+    }
+    .blog-categories {
+        max-width: 400px;
+    }
+    .category-item {
+        padding: 12px 15px;
+        font-size: 0.9em;
+    }
+    .blog-articles-list {
+        max-width: 400px;
+    }
+    .blog-article-card {
+        flex-direction: column;
+    }
+    .article-image-wrapper {
+        width: 100%;
+        height: 160px;
+    }
+    .article-info {
+        padding: 15px;
+    }
+    .article-info h3 {
+        font-size: 1.1em;
+    }
+    .article-info p {
+        font-size: 0.8em;
+    }
+    .article-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+    .article-meta span, .read-more {
+        font-size: 0.75em;
+    }
+}
+
+/* Pour les écrans jusqu'à 480px (smartphones) */
+@media (max-width: 480px) {
+    .blog-section {
+        padding: 40px 0;
+    }
+    .blog-header h2 {
+        font-size: 1.6em;
+    }
+    .blog-header p {
+        font-size: 0.9em;
+    }
+    .button-primary {
+        padding: 8px 15px;
+        font-size: 0.8em;
+    }
+    .blog-content {
+        padding: 0 15px;
+        gap: 20px;
+    }
+    .blog-categories,
+    .blog-articles-list {
+        max-width: 300px;
+    }
+    .category-item {
+        padding: 10px 12px;
+        font-size: 0.85em;
+    }
+    .article-image-wrapper {
+        height: 130px;
+    }
+    .article-info {
+        padding: 12px;
+    }
+    .article-info h3 {
+        font-size: 1em;
+    }
+    .article-info p {
+        font-size: 0.75em;
+    }
+}
+
+.main-footer {
+    background-color: #f8f8f8;
+    color: #ccc;
+    padding: 60px 0 20px;
+    font-size: 15px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.2fr 1.6fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-col h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: black; /* Utilisation de la variable */
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.footer-logo img {
+    height: 80px; /* Adjust as needed for your logo */
+    width: 200px; /* Adjust as needed for your logo */
+    margin-bottom: 25px;
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-list li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-start;
+    line-height: 1.4;
+    color: #000;
+}
+
+.contact-list li i {
+    margin-right: 10px;
+    font-size: 18px;
+    color: var(--digitad-red);
+    margin-top: 2px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+    color: black;
+    transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+    color: var(--digitad-red);
+}
+
+.follow-us-title {
+    margin-top: 30px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links li a {
+    font-size: 20px;
+    color: #ccc;
+    transition: color 0.3s ease;
+}
+
+.social-links li a i {
+    color: #016ae5;
+}
+
+.social-links li a:hover {
+    color: var(--digitad-red);
+}
+
+.footer-newsletter p {
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    color: #000;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.newsletter-form input[type="email"] {
+    padding: 12px 15px;
+    border: 1px solid #444;
+    background-color: #333;
+    color: #fff;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.newsletter-form input[type="email"]::placeholder {
+    color: #888;
+}
+
+.btn-subscribe {
+    background-color: var(--digitad-red);
+    color: var(--white); /* Utilisation de la variable */
+    padding: 12px 15px;
+    border-radius: 5px;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-subscribe:hover {
+    background-color: #102e8d;
+    color: #ffff;
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+}
+
+.footer-bottom .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p {
+    margin: 0;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.social-icons-bottom {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons-bottom a {
+    font-size: 18px;
+    color: #888;
+    transition: color 0.3s ease;
+}
+
+.social-icons-bottom a:hover {
+    color: var(--digitad-red);
+}
+
+
+
+/* Adaptations pour les écrans de taille moyenne (ex: ordinateurs portables, grandes tablettes) */
+@media (max-width: 1024px) {
+    .main-header, .top-bar {
+        padding: 10px 20px;
+    }
+    .main-header .nav-links {
+        gap: 15px;
+    }
+    .main-header .nav-links a,
+    .main-header .nav-links .dropdown-toggle,
+    .main-header .nav-links .dropdown-btn {
+        font-size: 14px;
+    }
+    .main-header .nav-links .dropdown-toggle,
+    .main-header .nav-links .dropdown-btn {
+        padding: 5px 15px 5px 0;
+        background-position: right 2px center;
+    }
+
+    .dropdown-content {
+        min-width: 160px;
+    }
+     
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+    .footer-col {
+        margin-bottom: 20px;
+    }
+    .footer-bottom .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .footer-bottom p {
+        order: 2;
+    }
+    .social-icons-bottom {
+        order: 1;
+    }
+}
+
+/* Adaptations pour les tablettes et petits ordinateurs portables */
+@media (max-width: 992px) { /* Changement du point de rupture pour aligner avec le comportement burger */
+    .top-bar {
+        justify-content: center;
+        text-align: center;
+        padding: 8px 15px;
+    }
+    .top-bar-content {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .main-header {
+        /* Maintenir le display flex, mais le logo et header-right-elements seront côte à côte */
+        padding: 15px 20px;
+    }
+
+    /* --- Gérer le menu de navigation pour le mobile (caché par défaut) --- */
+    .main-header .nav-links {
+        display: none; /* Masqué par défaut sur mobile, sera affiché par JS */
+        flex-direction: column; /* Les liens s'empilent verticalement */
+        align-items: flex-start; /* Aligner les liens à gauche */
+        position: absolute;
+        top: 100%; /* Juste sous l'en-tête */
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        padding: 15px 0; /* Ajuster le padding global du menu */
+        border-top: 1px solid var(--light-grey-border);
+        z-index: 99; /* Moins que le burger toggle (101) mais au-dessus du reste */
+        max-height: 0; /* Pour l'animation d'ouverture/fermeture */
+        overflow: hidden;
+        transition: max-height 0.3s ease-out, opacity 0.3s ease-out; /* Ajout d'opacité */
+        opacity: 0;
+    }
+
+    /* --- Afficher le menu quand la classe 'open' est ajoutée par JS --- */
+    .main-header .nav-links.open {
+        display: flex; /* Révèle le menu */
+        max-height: 600px; /* Valeur suffisamment grande pour tous les éléments */
+        opacity: 1;
+    }
+
+    /* --- Afficher le bouton burger --- */
+    .burger-menu-toggle {
+        display: flex; /* Le bouton burger devient visible */
+    }
+
+    /* --- Gestion de la visibilité des boutons d'évaluation --- */
+    .desktop-only-button {
+        display: none; /* Masque le bouton desktop sur mobile */
+    }
+    .mobile-only-button {
+        display: flex; /* Affiche le bouton mobile DANS le menu burger */
+        width: calc(70% - 40px); /* Ajuster la largeur pour le padding */
+        text-align: center; /* Centrer le texte du bouton */
+        padding: 12px 20px; /* Padding pour le bouton dans le menu */
+        margin: 10px 20px 0 20px; /* Marge pour le centrer dans le menu, espace en haut */
+        border-radius: 7px; /* Garder les bords arrondis */
+        justify-content: center; /* Centrer horizontalement le contenu du bouton */
+    }
+
+    /* Styles des liens et dropdowns à l'intérieur du menu burger */
+    .main-header .nav-links a,
+    .main-header .nav-links .dropdown-toggle,
+    .main-header .nav-links .dropdown-btn {
+        width: 90%;
+        padding: 12px 20px; /* Padding pour les éléments de menu */
+        text-align: right;
+        background-position: left -5px center; 
+        font-size: 15px; 
+        border-bottom: 2px solid #f5f5f5; /* Séparateur entre les liens */
+        color: var(--dark-grey-text); /* Couleur des liens dans le menu mobile */
+    }
+    
+    .main-header .nav-links a:last-of-type,
+    .main-header .nav-links .mobile-only-button:last-child {
+        border-bottom: none; /* Pas de bordure pour le dernier élément */
+    }
+
+    .main-header .nav-links {
+        border-radius: 5px;
+        background-color: #ffffffd8;
+    }
+
+    .nav-links .dropdown-content a{
+        color: #33333381;
+    }
+
+    
+
+    /* En mode mobile, le dropdown doit prendre toute la largeur et ne pas être absolu */
+    .dropdown {
+        width: 100%;
+    }
+
+    .main-header .nav-links .dropdown-btn {
+        position: relative;
+        right: -30px;
+    }
+
+    .dropdown-content {
+        position: static; /* Retire le positionnement absolu en mobile */
+        width: 100%; /* Prend toute la largeur */
+        box-shadow: none; /* Pas d'ombre en mode déplié */
+        border-radius: 0;
+        padding: 0; 
+        background-color: #e9e9e95f; /* Un fond légèrement différent pour les sous-liens */
+        max-height: 0; /* Pour l'animation d'ouverture/fermeture */
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+    }
+    /* S'assurer que le contenu du dropdown est visible quand 'active' est présent */
+    .dropdown.active .dropdown-content {
+        max-height: 250px; /* Ajustez si vous avez beaucoup de sous-liens */
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .dropdown-content a {
+        padding: 10px 30px; /* Indentation plus profonde pour les sous-liens */
+        font-size: 14px;
+       /* border-bottom: 1px solid #f9f9f9;*/
+        color: var(--medium-grey-text);
+    }
+    .dropdown-content a:last-child {
+        border-bottom: none;
+    }
+   .dropdown.active .dropdown-btn {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="%23E60000" viewBox="0 0 24 24"><path d="M7 14l5-5 5 5z"/></svg>'); /* Flèche vers le haut */
+    background-size: 30px 30px; 
+    background-repeat: no-repeat;
+    
+}
+.dropdown:not(.active) .dropdown-btn {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="%23888" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>'); /* Flèche vers le bas */
+    background-size: 30px 30px;
+    background-repeat: no-repeat;
+}
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding-bottom: 30px;
+    }
+    .footer-col {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    .footer-col h3 {
+        margin-bottom: 15px;
+    }
+    .footer-logo {
+        margin: 0 auto 20px;
+    }
+    .contact-list, .footer-links ul, .social-links, .newsletter-form {
+        align-items: center;
+    }
+    .contact-list li, .footer-links ul li {
+        justify-content: center;
+    }
+    .social-links {
+        justify-content: center;
+    }
+    .newsletter-form input, .btn-subscribe {
+        width: 90%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    .footer-bottom p, .social-icons-bottom {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .header-right-elements .cta-button-header {
+        background-color: #016ae5;
+        color: #fff;
+        padding: 7px;
+        border-radius: 7px;
+        font-size: 15px;
+        padding: 11px 10px;
+        width: 110px;
+        box-shadow: 0 2px 5px  rgba(0, 0, 0, 0.463);
+    }
+
+ .cta-button-heade {
+        display: none;
+        background-color: #016ae5;
+        color: #fff;
+        padding: 7px;
+        border-radius: 7px;
+        font-size: 15px;
+        padding: 11px 10px;
+        width: 110px;
+        box-shadow: 0 2px 5px  rgba(0, 0, 0, 0.463);
+    }
+}
+
+
+/* Adaptations pour les petits smartphones */
+@media (max-width: 480px) {
+    .main-header .logo img {
+        height: 55px;
+    }
+
+    .top-bar a{
+        display: none;
+    }
+    .main-header .nav-links a,
+    .main-header .nav-links .dropdown-toggle,
+    .main-header .nav-links .dropdown-btn {
+        font-size: 13px;
+        padding: 10px 15px; /* Ajuster le padding pour les petits écrans */
+    }
+    .mobile-only-button { /* Spécifique pour le bouton mobile */
+        font-size: 13px;
+        padding: 10px 20px;
+        width: calc(100% - 30px); /* Ajuster la largeur pour le padding */
+        margin: 10px 15px 0 15px; 
+    }
+    
+    .main-footer {
+        padding: 40px 0 15px;
+    }
+    .footer-col h3 {
+        font-size: 15px;
+    }
+    .contact-list li, .footer-links ul li, .footer-newsletter p {
+        font-size: 13px;
+    }
+    .newsletter-form input, .btn-subscribe {
+        font-size: 14px;
+    }
+    .social-icons-bottom a {
+        font-size: 16px;
+    }
+}
+/* Video Modal Styles */
+.video-modal-overlay {
+    /* --- C'est ICI qu'il faut ajouter ces deux propriétés clés --- */
+    display: none;   /* Masque la modale par défaut au chargement de la page */
+    position: fixed; /* Rend la modale fixe par rapport à la fenêtre du navigateur, couvrant tout l'écran */
+
+    z-index: 2000; /* Assure que la modale est au-dessus de tout le reste */
+    left: 0;
+    top: 0;
+    width: 100%; /* Pleine largeur */
+    height: 100%; /* Pleine hauteur */
+    overflow: auto; /* Active le défilement si le contenu dépasse */
+    background-color: rgba(0,0,0,0.8); /* Fond noir semi-transparent */
+    justify-content: center; /* Centre le contenu horizontalement quand elle est affichée */
+    align-items: center;     /* Centre le contenu verticalement quand elle est affichée */
+}
+
+.video-modal-content {
+    background-color: #fefefe;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+    border-radius: 12px;
+    position: relative;
+    animation-name: animatemodal;
+    animation-duration: 0.4s;
+}
+
+/* Animation du Modal */
+@keyframes animatemodal {
+    from {transform: scale(0.7); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+.close-modal {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover,
+.close-modal:focus {
+    color: #333;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#modalVideoPlayer {
+    width: 100%;
+    height: auto;
+    /* Changez ceci en 'block' : le lecteur vidéo lui-même doit être visible une fois la modale ouverte */
+    display: block;
+    border-radius: 8px;
+}
+
+/* Responsive adjustment for video modal */
+@media (max-width: 768px) {
+    .video-modal-content {
+        width: 95%;
+        padding: 15px;
+    }
+    .close-modal {
+        font-size: 30px;
+        right: 15px;
+        top: 5px;
+    }
+}
+
+/* Styles généraux pour les cartes d'expertise */
+.expertise-card {
+    border: 1px solid #ddd;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.icon-style {
+    font-size: 40px;
+    color: #007bff; /* Exemple de couleur d'icône */
+    margin-bottom: 15px;
+}
+
+/* Styles pour mobile (petits écrans) */
+@media (max-width: 768px) { /* Vous pouvez ajuster cette valeur selon vos besoins */
+    .expertises-grid {
+        display: grid;
+        grid-template-columns: 1fr; /* Une colonne pour mobile */
+        gap: 20px;
+    }
+
+    /* Masque toutes les cartes sauf les deux premières sur mobile */
+    .expertises-grid .expertise-card:nth-child(n+3) {
+        display: none;
+    }
+
+    /* Cette classe sera ajoutée par JavaScript pour révéler les cartes masquées */
+    .expertises-grid.show-all .expertise-card:nth-child(n+3) {
+        display: block;
+    }
+
+    .voir-plus-btn {
+        display: block; /* Affiche le bouton "Voir plus" sur mobile */
+        margin: 20px auto;
+        padding: 10px 20px;
+        background-color: #007bff; /* Exemple de couleur de bouton */
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .voir-plus-btn.hidden {
+        display: none; /* Masque le bouton lorsque toutes les cartes sont affichées */
+    }
+}
+
+/* Styles pour écrans plus grands (desktop) */
+@media (min-width: 769px) {
+    .expertises-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Affichage complet sur desktop */
+        gap: 20px;
+    }
+
+    /* S'assure que toutes les cartes sont visibles sur desktop */
+    .expertises-grid .expertise-card:nth-child(n+3) {
+        display: block;
+    }
+
+    .voir-plus-btn {
+        display: none; /* Masque le bouton "Voir plus" sur desktop */
+    }
+}
+
+/* Dans votre fichier CSS */
+
+/* Masquer les cartes qui doivent être initialement masquées sur mobile */
+@media (max-width: 768px) {
+    .expertise-card.cache-sur-mobile {
+        display: none; /* ou visibility: hidden; opacity: 0; pour les animations */
+    }
+
+    /* Quand la carte devient visible via JS */
+    .expertise-card.affiche-sur-mobile {
+        display: block; /* ou revenir à l'affichage original, comme flex ou grid */
+    }
+
+    /* S'assurer que le bouton est visible sur mobile */
+    .expertises-section .voir-plus-btn {
+        display: block;
+    }
+}
+
+/* Sur les grands écrans, assurez-vous que toutes les cartes sont visibles et que le bouton est masqué */
+@media (min-width: 769px) {
+    .expertise-card.cache-sur-mobile {
+        display: block !important; /* Annuler display: none des styles mobiles */
+    }
+
+    .expertises-section .voir-plus-btn {
+        display: none !important; /* Masquer le bouton sur ordinateur */
+    }
+}
+
+/* Dans votre fichier CSS */
+
+/* Masquer les blocs de raison qui doivent être initialement masqués sur mobile */
+@media (max-width: 768px) {
+    .why-digitad-section .reason-block.cache-sur-mobile {
+        display: none; /* Cache ces éléments sur mobile */
+    }
+
+    /* Assurez-vous que le bouton est visible sur mobile */
+    .why-digitad-section .voir-plus-btn {
+        display: block;
+        margin-top: 20px; /* Ou l'espacement que vous préférez */
+        width: fit-content; /* Ajuste la largeur du bouton à son contenu */
+        margin-left: auto;
+        margin-right: auto; /* Centre le bouton */
+    }
+}
+
+/* Sur les grands écrans, assurez-vous que tous les blocs de raison sont visibles et que le bouton est masqué */
+@media (min-width: 769px) {
+    .why-digitad-section .reason-block.cache-sur-mobile {
+        display: block !important; /* Annule le display: none pour les grands écrans */
+        /* Si votre grille utilise flex ou grid, vous pourriez vouloir ceci: */
+        /* display: flex !important; ou display: grid !important; */
+    }
+
+    .why-digitad-section .voir-plus-btn {
+        display: none !important; /* Masque le bouton sur desktop */
+    }
+}
+
+
+
+
+

@@ -1,0 +1,190 @@
+.message {
+    padding: 10px 20px;
+    margin: 20px auto;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+    max-width: 800px;
+    box-shadow: var(--shadow-small);
+}
+.message.error {
+    background-color: #ffdddd;
+    color: #d8000c;
+    border: 1px solid #d8000c;
+}
+.message:not(.error) { /* Success or general messages */
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #badbcc;
+}
+
+/* Styles pour les sections d'affichage */
+.form-section, .client-list {
+    background: var(--bg-color);
+    border-radius: 20px;
+    box-shadow: var(--shadow-neumorphic);
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+/* Boutons de formulaire */
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    justify-content: flex-end; /* Align buttons to the right */
+}
+.form-buttons button, .form-buttons a.btn-filter {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+    text-decoration: none;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.form-buttons button.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+}
+.form-buttons button.btn-primary:hover {
+    box-shadow: 3px 3px 8px var(--shadow-dark), -3px -3px 8px var(--shadow-light), 0 0 0 2px var(--primary-color-light);
+    transform: translateY(-2px);
+}
+.form-buttons a.btn-filter { /* Used for cancel button in form */
+    background: var(--bg-color);
+    color: var(--text-color-light);
+    box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+}
+.form-buttons a.btn-filter:hover {
+    box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light), 0 0 0 2px var(--primary-color-light);
+    color: var(--primary-color);
+}
+
+
+.publicite-image { /* Nouvelle classe pour les images de pub */
+    width: 50px; /* Taille plus grande pour les images de pub */
+    height: 50px;
+    border-radius: 40px; /* Carré ou légèrement arrondi */
+    object-fit: contain; /* Garde les proportions et s'assure que toute l'image est visible */
+    margin-right: 10px;
+    vertical-align: middle;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Boutons d'action dans le tableau */
+.action-btn {
+    background: var(--bg-color);
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 3px 3px 7px var(--shadow-dark), -3px -3px 7px var(--shadow-light);
+    color: var(--primary-color);
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+    margin-right: 8px; /* Espacement entre les boutons */
+}
+.action-btn:hover {
+    box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light);
+    color: var(--primary-color-dark);
+}
+.action-btn i {
+    pointer-events: none; /* Empêche le clic sur l'icône de perturber le bouton */
+}
+
+/* Header buttons (show form/list) */
+.main-header .header-center .btn-filter,
+.main-header .header-center .btn-primary {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+}
+.main-header .header-center .btn-filter { /* NEW PUBLICITE */
+    background: var(--bg-color);
+    color: var(--primary-color);
+}
+.main-header .header-center .btn-filter:hover {
+    box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light);
+}
+.main-header .header-center .btn-primary { /* VIEW PUBLICITES */
+    background: var(--primary-color);
+    color: white;
+}
+.main-header .header-center .btn-primary:hover {
+    box-shadow: 3px 3px 8px var(--shadow-dark), -3px -3px 8px var(--shadow-light), 0 0 0 2px var(--primary-color-light);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    justify-content: center; 
+    flex-wrap: wrap;
+}
+.filter-buttons .btn-filter {
+    background: var(--bg-color);
+    color: var(--text-color-light);
+    box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+    white-space: nowrap; 
+}
+.filter-buttons .btn-filter:hover {
+    box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light);
+    color: var(--primary-color);
+}
+.filter-buttons .btn-filter.active { /* Style pour le bouton de filtre actif */
+    background: var(--primary-color);
+    color: white;
+    box-shadow: inset 2px 2px 5px var(--shadow-dark), inset -2px -2px 5px var(--shadow-light), 0 0 0 2px var(--primary-color-light);
+}
+@media (max-width: 768px) {
+    .main-header .header-center {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .main-header .header-center .btn-filter,
+    .main-header .header-center .btn-primary {
+        width: 100%;
+    }
+    .filter-buttons {
+        flex-direction: column; 
+        align-items: center;
+    }
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 20px;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}

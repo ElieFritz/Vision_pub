@@ -1,0 +1,1008 @@
+:root {
+    --primary-blue: #002de1;
+    --secondary-blue: #0736f2;
+    --accent-pink: #002de1;
+    --light-grey-bg: #f7f3f1;
+    --text-color-dark: #333;
+    --text-color-medium: #555;
+    --text-color-light: #888;
+    --white: #fff;
+    --yellow-hover: #fafa23;
+}
+
+body {
+    margin: 0;
+    background-color: #f8f8f8;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.banner {
+    background-color: #f8f8f8;
+    color: #555;
+    padding: 5px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.social-icons a {
+    color: #016ae5;
+    font-size: 18px;
+    margin-right: 20px;
+    text-decoration: none;
+}
+
+.nav-links a {
+    color: #016ae5;
+    font-size: 16px;
+    margin-left: 30px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-links a i {
+    margin-right: 8px;
+}
+
+main {
+    background-color: #ffff;
+    padding: 5px 0;
+    text-align: center;
+}
+
+.Titre {
+    color: #016ae5;
+    font-size: 55px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+
+
+.nav-links1 {
+    background-color: #ffff;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0;
+    min-height: 50px;
+    width: 100%;
+    box-sizing: border-box;
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2); 
+}
+
+.nav-links1-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.nav-links1 a {
+    color: #555;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    height: 45px;
+    padding: 0 15px;
+    transition: background-color 0.3s ease;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.nav-links1 a.recherche {
+    background-color: #016ae5;
+    color: #fff;
+}
+
+.nav-links1 a:not(.recherche):hover {
+    background-color: #f8f8f8;
+}
+
+.nav-links1 .recherche {
+    background-color: var(--secondary-blue);
+    padding: 0 20px;
+    margin-left: auto;
+    margin-right: 20px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+}
+
+.nav-links1 .recherche:hover {
+    background-color: var(--secondary-blue);
+}
+
+.nav-links1 .recherche i {
+    margin-right: 0;
+}
+
+.main-content-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px 30px;
+    max-width: 1500px;
+    margin: 0 auto;
+    background-color: #ffff;
+    min-height: 100vh;
+}
+
+.actualites-section {
+    flex: 3;
+    min-width: 600px;
+    max-width: 1050px;
+    background-color: #ffff;
+}
+
+.actualites-section h2 {
+    font-size: 24px;
+    color: var(--text-color-dark);
+    margin-bottom: 25px;
+}
+
+.article-card {
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 17px 20px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 25px;
+    width: 980px;
+    text-decoration: none;
+}
+
+.article-card-image {
+    flex-shrink: 0;
+    width: 300px;
+    height: 200px;
+    background-color: #ddd;
+    object-fit: cover;
+}
+
+.article-card-content {
+    padding: 25px 30px;
+    flex-grow: 1;
+    text-decoration: none;
+}
+
+.article-card-content h3 {
+    font-size: 24px;
+    color: #016ae5;
+    margin-top: 0;
+    margin-bottom: 15px;
+    line-height: 1.3;
+    text-decoration: none;
+}
+
+.article-date {
+    font-size: 14px;
+    color: var(--text-color-light);
+    margin-top: -10px;
+    margin-bottom: 10px;
+}
+
+.article-excerpt {
+    font-size: 15px;
+    color: var(--text-color-medium);
+}
+
+.article-tags {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.article-tags a {
+    background-color: transparent;
+    color: #016ae5;
+    border: 1px solid #016ae5;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.article-tags a:hover {
+    background-color: #102e8d;
+    color: var(--white);
+}
+
+.sidebar {
+    margin-top: 90px;
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    position: sticky;
+    top: 20px;
+    align-self: flex-start; 
+    height: fit-content;
+    max-height: calc(100vh - 40px); 
+    overflow-y: auto; 
+}
+
+.podcast-section,
+.a-lire-aussi-section {
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    padding: 20px;
+}
+
+.podcast-section h2,
+.a-lire-aussi-section h2 {
+    font-size: 20px;
+    color: var(--text-color-dark);
+    margin-top: 0;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.podcast-section iframe {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+.a-lire-aussi-card {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.a-lire-aussi-card:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.a-lire-aussi-image {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-right: 15px;
+}
+
+.a-lire-aussi-content {
+    flex-grow: 1;
+}
+
+.a-lire-aussi-content h3 {
+    font-size: 15px;
+    margin: 0 0 5px 0;
+    line-height: 1.4;
+}
+
+.a-lire-aussi-content h3 a {
+    color: var(--text-color-dark);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.a-lire-aussi-content h3 a:hover {
+    color: #016ae5;
+}
+
+.lire-l-article {
+    display: block;
+    font-size: 12px;
+    color: #016ae5;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 5px;
+    transition: color 0.2s ease;
+}
+
+.lire-l-article:hover {
+    color: #102e8d;
+}
+
+.technology-intro-section {
+    padding: 20px 30px;
+    background-color: #f8f8f8;
+}
+
+.technology-intro-section h1 {
+    font-size: 3em;
+    color: var(--text-color-dark);
+    margin: 0;
+    font-weight: normal;
+    text-align: left;
+    margin-bottom: 30px;
+    margin-left: 100px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    padding: 10px;
+    background-color: var(--light-grey-bg);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.pagination a,
+.pagination span {
+    display: inline-block;
+    padding: 10px 15px;
+    margin: 0 5px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: var(--accent-pink);
+    background-color: #fcfcfc;
+    border: 1px solid #eee;
+    transition: background-color 0.3s, color 0.3s;
+}
+.pagination a:hover {
+    background-color: #e0e0e0;
+}
+.pagination span.current-page {
+    background-color: #016ae5;
+    color: var(--white);
+    border-color: #016ae5;
+    font-weight: bold;
+}
+.pagination span.dots {
+    background-color: transparent;
+    border: none;
+    cursor: default;
+}
+.nav-links1 a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.main-footer {
+    background-color: #f8f8f8;
+    color: #000;
+    padding: 60px 0 20px;
+    font-size: 15px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.2fr 1.6fr;
+    gap: 40px;
+    padding: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-col h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #000; /* Utilisation de la variable */
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.footer-logo img {
+    height: 80px; /* Adjust as needed for your logo */
+    width: 200px; /* Adjust as needed for your logo */
+    margin-bottom: 25px;
+}
+
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.contact-list li {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-start;
+    line-height: 1.4;
+}
+
+.contact-list li i {
+    margin-right: 10px;
+    font-size: 18px;
+    color: #016ae5;
+    margin-top: 2px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-links ul li a {
+    color: #000;
+    transition: color 0.3s ease;
+    text-decoration: none;
+}
+
+.footer-links ul li a:hover {
+    color: #016ae5;
+}
+
+.follow-us-title {
+    margin-top: 30px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links li a {
+    font-size: 20px;
+    color: #ccc;
+    transition: color 0.3s ease;
+}
+
+.social-links li a i {
+    color: #016ae5;
+}
+
+.social-links li a:hover {
+    color: var(--digitad-red);
+}
+
+.footer-newsletter p {
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.newsletter-form input[type="email"] {
+    padding: 12px 15px;
+    border: 1px solid #444;
+    background-color: #333;
+    color: #fff;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.newsletter-form input[type="email"]::placeholder {
+    color: #888;
+}
+
+.btn-subscribe {
+    background-color: #016ae5;
+    color: var(--white); /* Utilisation de la variable */
+    padding: 12px 15px;
+    border-radius: 5px;
+    border:none;
+    font-size: 16px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-subscribe:hover {
+    background-color: #102e8d;
+    color: #ffff;
+}
+
+.footer-bottom {
+    padding-top: 20px;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+}
+
+.footer-bottom .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-bottom p {
+    margin: 0;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.social-icons-bottom {
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons-bottom a {
+    font-size: 18px;
+    color: #888;
+    transition: color 0.3s ease;
+}
+
+.social-icons-bottom a:hover {
+    color: #016ae5;
+}
+
+.nav-links .cta-button-header {
+    background-color: #016ae5;
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.5s ease;
+}
+
+.nav-links .cta-button-header:hover {
+    background-color: #102e8d;
+    color: #ffff;
+}
+
+/* Adaptations pour les écrans de taille moyenne (ex: ordinateurs portables, grandes tablettes) */
+@media (max-width: 1024px) {
+    .main-header, .top-bar {
+        padding: 10px 20px;
+    }
+    .main-header .nav-links {
+        gap: 15px;
+    }
+    .main-header .nav-links a,
+    .main-header .nav-links .dropdown-toggle,
+    .main-header .nav-links .dropdown-btn {
+        font-size: 14px;
+    }
+    .main-header .nav-links .dropdown-toggle,
+    .main-header .nav-links .dropdown-btn {
+        padding: 5px 15px 5px 0;
+        background-position: right 2px center;
+    }
+
+    .dropdown-content {
+        min-width: 160px;
+    }
+     
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+    .footer-col {
+        margin-bottom: 20px;
+    }
+    .footer-bottom .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .footer-bottom p {
+        order: 2;
+    }
+    .social-icons-bottom {
+        order: 1;
+    }
+}
+
+/* Adaptations pour les tablettes et petits ordinateurs portables */
+@media (max-width: 992px) { /* Changement du point de rupture pour aligner avec le comportement burger */
+    .top-bar {
+        justify-content: center;
+        text-align: center;
+        padding: 8px 15px;
+    }
+    .top-bar-content {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .main-header {
+        /* Maintenir le display flex, mais le logo et header-right-elements seront côte à côte */
+        padding: 15px 20px;
+    }
+
+    /* --- Gérer le menu de navigation pour le mobile (caché par défaut) --- */
+    .main-header .nav-links {
+        display: none; /* Masqué par défaut sur mobile, sera affiché par JS */
+        flex-direction: column; /* Les liens s'empilent verticalement */
+        align-items: flex-start; /* Aligner les liens à gauche */
+        position: absolute;
+        top: 100%; /* Juste sous l'en-tête */
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        padding: 15px 0; /* Ajuster le padding global du menu */
+        border-top: 1px solid var(--light-grey-border);
+        z-index: 99; /* Moins que le burger toggle (101) mais au-dessus du reste */
+        max-height: 0; /* Pour l'animation d'ouverture/fermeture */
+        overflow: hidden;
+        transition: max-height 0.3s ease-out, opacity 0.3s ease-out; /* Ajout d'opacité */
+        opacity: 0;
+    }
+
+    /* --- Afficher le menu quand la classe 'open' est ajoutée par JS --- */
+    .main-header .nav-links.open {
+        display: flex; /* Révèle le menu */
+        max-height: 600px; /* Valeur suffisamment grande pour tous les éléments */
+        opacity: 1;
+    }
+
+    /* --- Afficher le bouton burger --- */
+    .burger-menu-toggle {
+        display: flex; /* Le bouton burger devient visible */
+    }
+
+    /* --- Gestion de la visibilité des boutons d'évaluation --- */
+    .desktop-only-button {
+        display: none; /* Masque le bouton desktop sur mobile */
+    }
+    .mobile-only-button {
+        display: flex; /* Affiche le bouton mobile DANS le menu burger */
+        width: calc(100% - 40px); /* Ajuster la largeur pour le padding */
+        text-align: center; /* Centrer le texte du bouton */
+        padding: 12px 20px; /* Padding pour le bouton dans le menu */
+        margin: 10px 20px 0 20px; /* Marge pour le centrer dans le menu, espace en haut */
+        border-radius: 5px; /* Garder les bords arrondis */
+        justify-content: center; /* Centrer horizontalement le contenu du bouton */
+    }
+
+
+    /* Styles des liens et dropdowns à l'intérieur du menu burger */
+    .main-header .nav-links a,
+    .main-header .nav-links .dropdown-toggle,
+    .main-header .nav-links .dropdown-btn {
+        width: 100%;
+        padding: 12px 20px; /* Padding pour les éléments de menu */
+        text-align: left;
+        background-position: right 20px center; /* Positionne la flèche plus à droite */
+        font-size: 15px; /* Taille de police cohérente */
+        border-bottom: 1px solid #f0f0f0; /* Séparateur entre les liens */
+        color: var(--dark-grey-text); /* Couleur des liens dans le menu mobile */
+    }
+
+    .main-header .nav-links a:last-of-type,
+    .main-header .nav-links .mobile-only-button:last-child {
+        border-bottom: none; /* Pas de bordure pour le dernier élément */
+    }
+
+    /* En mode mobile, le dropdown doit prendre toute la largeur et ne pas être absolu */
+    .dropdown {
+        width: 100%;
+    }
+    .dropdown-content {
+        position: static; /* Retire le positionnement absolu en mobile */
+        width: 100%; /* Prend toute la largeur */
+        box-shadow: none; /* Pas d'ombre en mode déplié */
+        border-radius: 0;
+        border-top: 1px solid #eee; /* Petite séparation */
+        padding: 0; /* Retire le padding vertical pour les éléments de menu en colonne */
+        background-color: #f0f0f0; /* Un fond légèrement différent pour les sous-liens */
+        max-height: 0; /* Pour l'animation d'ouverture/fermeture */
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+    }
+    /* S'assurer que le contenu du dropdown est visible quand 'active' est présent */
+    .dropdown.active .dropdown-content {
+        max-height: 250px; /* Ajustez si vous avez beaucoup de sous-liens */
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .dropdown-content a {
+        padding: 10px 30px; /* Indentation plus profonde pour les sous-liens */
+        background-color: #f0f0f0;
+        font-size: 14px;
+        border-bottom: 1px solid #f9f9f9;
+        color: var(--medium-grey-text);
+    }
+    .dropdown-content a:last-child {
+        border-bottom: none;
+    }
+    /* S'assurer que le bouton Forfaits a une flèche tournante en mode mobile */
+    .dropdown.active .dropdown-btn {
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="%23E60000" viewBox="0 0 24 24"><path d="M7 14l5-5 5 5z"/></svg>'); /* Flèche vers le haut */
+    }
+    .dropdown:not(.active) .dropdown-btn {
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" fill="%23888" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>'); /* Flèche vers le bas */
+    }
+    
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding-bottom: 30px;
+    }
+    .footer-col {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    .footer-col h3 {
+        margin-bottom: 15px;
+    }
+    .footer-logo {
+        margin: 0 auto 20px;
+    }
+    .contact-list, .footer-links ul, .social-links, .newsletter-form {
+        align-items: center;
+    }
+    .contact-list li, .footer-links ul li {
+        justify-content: center;
+    }
+    .social-links {
+        justify-content: center;
+    }
+    .newsletter-form input, .btn-subscribe {
+        width: 90%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    .footer-bottom p, .social-icons-bottom {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+/* Adaptations pour les petits smartphones */
+@media (max-width: 480px) {
+    .main-header .logo img {
+        height: 25px;
+    }
+    .main-header .nav-links a,
+    .main-header .nav-links .dropdown-toggle,
+    .main-header .nav-links .dropdown-btn {
+        font-size: 13px;
+        padding: 10px 15px; /* Ajuster le padding pour les petits écrans */
+    }
+    .mobile-only-button { /* Spécifique pour le bouton mobile */
+        font-size: 13px;
+        padding: 10px 20px;
+        width: calc(100% - 30px); /* Ajuster la largeur pour le padding */
+        margin: 10px 15px 0 15px; 
+    }
+    
+    .main-footer {
+        padding: 40px 0 15px;
+    }
+    .footer-col h3 {
+        font-size: 15px;
+    }
+    .contact-list li, .footer-links ul li, .footer-newsletter p {
+        font-size: 13px;
+    }
+    .newsletter-form input, .btn-subscribe {
+        font-size: 14px;
+    }
+    .social-icons-bottom a {
+        font-size: 16px;
+    }
+}
+
+.actualites-section .article-card-content h3 a {
+    text-decoration: none; 
+}
+
+.actualites-section .article-card-content h3 a:hover {
+    text-decoration: underline; 
+}
+
+.intro-card {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Important pour les carrousels */
+}
+
+
+/* --- CAROUSEL HORIZONTAL (Amélioré) --- */
+.carousel-container.horizontal-carousel {
+    position: relative;
+    width: 100%; /* S'assurer qu'il prend toute la largeur */
+    max-width: 100%;
+    height: 400px; /* Hauteur fixe pour le carrousel entier */
+    overflow: hidden;
+    border-radius: 15px; /* Mieux que 10px pour l'intro-card */
+}
+
+.carousel-content {
+    display: flex;
+    width: 100%;
+    height: 100%; /* Prend la hauteur de son conteneur */
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transition plus douce */
+}
+
+.carousel-item {
+    min-width: 100%;
+    height: 100%; /* Chaque item prend la hauteur du conteneur */
+    box-sizing: border-box;
+    text-align: center;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-color: #f8f8f8; /* Couleur de fond par défaut si l'image est absente */
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* L'image couvre parfaitement l'espace */
+    display: block; /* Supprime l'espace sous l'image */
+}
+
+.carousel-item p.carousel-text {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%); /* Dégradé pour une meilleure intégration */
+    color: white;
+    padding: 25px 20px 15px; /* Plus de padding pour le dégradé */
+    font-size: 1.3em; /* Texte un peu plus grand */
+    font-weight: 500;
+    margin: 0;
+    box-sizing: border-box;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); /* Ombre pour le texte */
+}
+
+/* Navigation du carrousel */
+.carousel-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.4); /* Moins opaque */
+    color: white;
+    border: none;
+    padding: 12px 18px; /* Plus grand */
+    cursor: pointer;
+    border-radius: 50%; /* Boutons ronds */
+    font-size: 1.5em; /* Icônes plus grandes */
+    z-index: 10;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-nav-btn:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+    transform: translateY(-50%) scale(1.1); /* Petit effet de zoom */
+}
+
+.carousel-nav-btn.prev {
+    left: 15px;
+}
+
+.carousel-nav-btn.next {
+    right: 15px;
+}
+
+/* CAROUSEL VERTICAL (Amélioré) */
+.vertical-carousel-container {
+    height: 380px; /* Hauteur ajustée pour un bon équilibre */
+    overflow: hidden;
+    position: relative;
+    border-radius: 12px; /* Coins arrondis pour un look moderne */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1); /* Ombre légère pour la profondeur */
+    background-color: #f8f8f8; /* Couleur de fond si l'image est absente */
+}
+
+.vertical-carousel-content {
+    display: flex;
+    flex-direction: column; /* Disposition verticale des éléments */
+    width: 100%;
+    height: 100%; /* Prend la hauteur de son conteneur */
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Transition douce */
+}
+
+.vertical-carousel-item {
+    min-height: 100%; /* Chaque élément prend toute la hauteur du conteneur */
+    box-sizing: border-box;
+    flex-shrink: 0; /* Empêche le rétrécissement des éléments */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centre le contenu verticalement */
+    align-items: center; /* Centre le contenu horizontalement */
+    padding: 15px; /* Espacement interne */
+    text-align: center;
+}
+
+.vertical-carousel-item img {
+    max-width: 90%; /* L'image prend 90% de la largeur disponible */
+    max-height: 180px; /* Hauteur maximale de l'image, laissant de la place au texte */
+    width: auto; /* Permet à l'image de s'adapter sans être étirée en largeur */
+    height: auto; /* Conserve le ratio d'aspect */
+    object-fit: cover; 
+    border-radius: 8px; /* Coins légèrement arrondis pour l'image elle-même */
+    margin-bottom: 15px; /* Marge sous l'image pour séparer du texte */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Ombre douce sur l'image */
+}
+
+.vertical-carousel-item p.carousel-text {
+    color: #333; /* Couleur de texte foncée pour la lisibilité */
+    font-size: 1em; /* Taille de police standard */
+    margin: 0;
+    padding: 0 5px;
+    line-height: 1.4; /* Espacement des lignes pour une meilleure lecture */
+}
+
+.vertical-carousel-nav-btn {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 1.1em;
+    z-index: 10;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vertical-carousel-nav-btn:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+    transform: translateX(-50%) scale(1.1); /* Petit effet de zoom au survol */
+}
+
+.vertical-carousel-nav-btn.prev {
+    top: 10px; /* Positionnement en haut */
+    border-radius: 50%; /* Bouton rond */
+    width: 35px; /* Taille fixe pour le bouton */
+    height: 35px;
+    padding: 0; /* Pas de padding pour un bouton rond */
+}
+
+.vertical-carousel-nav-btn.next {
+    bottom: 10px; /* Positionnement en bas */
+    border-radius: 50%; /* Bouton rond */
+    width: 35px;
+    height: 35px;
+    padding: 0;
+}
+
+ /* Styles pour les tags dans la partie utilisateur */
+ .article-tags a.tag-button,
+ .article-tags span.tag-label {
+     display: inline-block;
+     padding: 5px 10px;
+     margin: 3px;
+     font-weight: bold;
+     background-color: #016ae5; /* Couleur de fond par défaut */
+     color: #ffff; /* Couleur du texte par défaut */
+     border-radius: 12px;
+     font-size: 0.75em; /* Taille de police légèrement plus petite */
+     text-transform: uppercase;
+     text-decoration: none; /* Enlève le soulignement pour les liens */
+     transition: background-color 0.3s ease, color 0.3s ease;
+ }
+
+ .article-tags a.tag-button:hover {
+     background-color: #102e8d; /* Couleur de fond au survol pour les liens */
+     color: #ffff;
+ }
+
+ /* Styles spécifiques pour les tags sans lien si vous voulez les différencier */
+ .article-tags span.tag-label {
+     cursor: default; /* Indique qu'ils ne sont pas cliquables */
+     opacity: 0.8; /* Légèrement moins visible */
+ }
